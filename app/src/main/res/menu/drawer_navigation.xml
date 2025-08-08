@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:showIn="navigation_view">
+
+    <group android:checkableBehavior="single">
+        
+        <item
+            android:id="@+id/nav_home"
+            android:icon="@drawable/home_24dp"
+            android:title="@string/menu_home" />
+        
+        <item
+            android:id="@+id/nav_expenses"
+            android:icon="@drawable/receipt_24dp"
+            android:title="@string/menu_expenses" />
+        
+        <item
+            android:id="@+id/nav_budgets"
+            android:icon="@drawable/savings_24dp"
+            android:title="@string/menu_budgets" />
+        
+        <item
+            android:id="@+id/nav_reports"
+            android:icon="@drawable/analytics_24dp"
+            android:title="@string/menu_reports" />
+        
+    </group>
+
+    <item android:title="@string/account">
+        <menu>
+            <item
+                android:id="@+id/nav_settings"
+                android:icon="@drawable/settings_24dp"
+                android:title="@string/menu_settings" />
+            
+            <item
+                android:id="@+id/nav_profile"
+                android:icon="@drawable/person_24dp"
+                android:title="@string/profile" />
+            
+            <item
+                android:id="@+id/nav_logout"
+                android:icon="@drawable/logout_24dp"
+                android:title="@string/logout" />
+        </menu>
+    </item>
+
+</menu>

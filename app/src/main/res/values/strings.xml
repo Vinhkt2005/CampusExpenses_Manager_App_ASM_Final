@@ -1,0 +1,678 @@
+<resources>
+    <string name="app_name">Campus Expenses</string>
+    
+    <!-- Navigation -->
+    <string name="open_drawer">Open navigation drawer</string>
+    <string name="close_drawer">Close navigation drawer</string>
+    
+    <!-- Common -->
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="add">Add</string>
+    <string name="search">Search</string>
+    <string name="filter">Filter</string>
+    <string name="sort">Sort</string>
+    <string name="loading">Loading&#8230;</string>
+    <string name="error">Error</string>
+    <string name="success">Success</string>
+    <string name="ok">OK</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="retry">Retry</string>
+    <string name="refresh">Refresh</string>
+    <string name="close">Close</string>
+    <string name="done">Done</string>
+    <string name="continue_text">Continue</string>
+    <string name="skip">Skip</string>
+    <string name="next">Next</string>
+    <string name="previous">Previous</string>
+    <string name="back">Back</string>
+    <string name="settings">Settings</string>
+    <string name="help">Help</string>
+    <string name="about">About</string>
+    
+    <!-- Layout Strings -->
+    <string name="item_expense_detailed">Detailed expense item</string>
+    <string name="receipt_24dp">Receipt icon</string>
+    
+    <!-- Menu -->
+    <string name="menu_home">Home</string>
+    <string name="menu_expenses">Expenses</string>
+    <string name="menu_budgets">Budgets</string>
+    <string name="menu_reports">Reports</string>
+    <string name="menu_settings">Settings</string>
+    
+    <!-- Financial Overview -->
+    <string name="total_budget">Tổng Budget</string>
+    <string name="balance">Còn Lại</string>
+    
+    <!-- Budget Reset -->
+    <string name="budget_reset_title">Tháng mới - Reset Budget</string>
+    <string name="budget_reset_message">Budgets đã được reset cho tháng mới. Hãy kiểm tra và cập nhật nếu cần!</string>
+    <string name="budget_reset_action">Xem Budgets</string>
+    <string name="no_budget_set_new_month">Chưa có budget cho tháng này. Hãy tạo budget mới!</string>
+    
+    <!-- Budget Management -->
+    <string name="edit_budget">Edit Budget</string>
+    <string name="budget_name">Budget Name</string>
+    <string name="budget_amount">Budget Amount</string>
+    <string name="current_spending">Current Spending</string>
+    
+    <!-- Expense -->
+    <string name="add_expense">Add Expense</string>
+    <string name="edit_expense">Edit Expense</string>
+    <string name="expense_amount">Amount</string>
+    <string name="expense_description">Description</string>
+    <string name="expense_category">Category</string>
+    <string name="expense_date">Date</string>
+    <string name="expense_time">Time</string>
+    
+    <!-- Expense Summary -->
+    <string name="default_amount_vnd">₫0</string>
+    <string name="total_spent">Total Spent</string>
+    <string name="default_expense_count">0</string>
+    <string name="this_period">This Period</string>
+    
+    <!-- Time Filters -->
+    <string name="all">All</string>
+    <string name="today">Today</string>
+    
+    <!-- Empty State -->
+    <string name="no_expenses_message">No expenses found.\nTap the + button to add your first expense.</string>
+    
+    <!-- Categories -->
+    <string name="category_food">Food &amp; Dining</string>
+    <string name="category_transport">Transportation</string>
+    <string name="category_education">Education</string>
+    <string name="category_entertainment">Entertainment</string>
+    <string name="category_health">Health &amp; Medical</string>
+    <string name="category_shopping">Shopping</string>
+    <string name="category_rent">Rent &amp; Housing</string>
+    <string name="category_other">Other</string>
+    <string name="select_category">Select Category</string>
+    
+    <!-- Budget -->
+    <string name="add_budget">Add Budget</string>
+    <string name="budget_period">Budget Period</string>
+    
+    <!-- Format Strings -->
+    <string name="amount_format">₫%1$s</string>
+    <string name="percentage_format">%1$d%%</string>
+    <string name="expense_count_format">%1$d expenses</string>
+    <string name="date_format">%1$s</string>
+    <string name="time_format">%1$s</string>
+    
+    <!-- Validation -->
+    <string name="error_required_field">This field is required</string>
+    <string name="error_invalid_amount">Please enter a valid amount</string>
+    <string name="error_invalid_email">Please enter a valid email</string>
+    <string name="error_password_mismatch">Passwords do not match</string>
+    <string name="error_amount_too_large">Amount is too large</string>
+    <string name="error_amount_negative">Amount cannot be negative</string>
+    <string name="error_description_too_long">Description is too long</string>
+    <string name="error_invalid_date">Please select a valid date</string>
+    <string name="error_future_date">Date cannot be in the future</string>
+    
+    <!-- Network Errors -->
+    <string name="error_network">Network connection error</string>
+    <string name="error_server">Server error occurred</string>
+    <string name="error_timeout">Request timed out</string>
+    <string name="error_no_internet">No internet connection</string>
+    
+    <!-- Data Errors -->
+    <string name="error_load_expenses">Failed to load expenses</string>
+    <string name="error_save_expense">Failed to save expense</string>
+    <string name="error_delete_expense">Failed to delete expense</string>
+    <string name="error_load_categories">Failed to load categories</string>
+    
+    <!-- Success Messages -->
+    <string name="success_expense_saved">Expense saved successfully</string>
+    <string name="success_expense_deleted">Expense deleted successfully</string>
+    <string name="success_expense_updated">Expense updated successfully</string>
+    
+    <!-- Confirmation Messages -->
+    <string name="confirm_delete_expense">Are you sure you want to delete this expense?</string>
+    <string name="confirm_delete_title">Delete Expense</string>
+    <string name="confirm_discard_changes">Discard changes?</string>
+    <string name="confirm_discard_title">Unsaved Changes</string>
+    
+    <!-- Accessibility Strings -->
+    <string name="total_amount_description">Total amount spent</string>
+    <string name="expense_count_description">Number of expenses</string>
+    <string name="filter_options">Filter options</string>
+    <string name="filter_all_expenses">Show all expenses</string>
+    <string name="filter_today_expenses">Show today\'s expenses</string>
+    <string name="filter_week_expenses">Show this week\'s expenses</string>
+    <string name="filter_month_expenses">Show this month\'s expenses</string>
+    <string name="filter_year_expenses">Show this year\'s expenses</string>
+    <string name="expenses_list">List of expenses</string>
+    <string name="empty_expenses_icon">No expenses icon</string>
+    
+    <!-- Action Descriptions -->
+    <string name="action_edit">Edit</string>
+    <string name="action_duplicate">Duplicate</string>
+    <string name="action_share">Share</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_edit_expense_description">Edit this expense</string>
+    <string name="action_duplicate_expense_description">Duplicate this expense</string>
+    <string name="action_share_expense_description">Share this expense</string>
+    <string name="action_delete_expense_description">Delete this expense</string>
+    
+    <!-- Budget Strings -->
+    <string name="budget_progress_format">%d%% used</string>
+    <string name="no_budget_set">No budget set</string>
+    <string name="budget_remaining">Remaining</string>
+    <string name="budget_spent">Spent</string>
+    <string name="budget_total">Total Budget</string>
+    <string name="budget_exceeded">Budget Exceeded!</string>
+    <string name="budget_warning">Budget Warning</string>
+    <string name="budget_safe">Budget Safe</string>
+    
+    <!-- Export Strings -->
+    <string name="export">Export</string>
+    <string name="export_expenses">Export expenses</string>
+    <string name="sort_expenses">Sort expenses</string>
+    <string name="filter_expenses">Filter expenses</string>
+    <string name="search_expenses">Search expenses</string>
+    <string name="loading_expenses">Loading expenses</string>
+    
+    <!-- Login Strings -->
+    <string name="login">Login</string>
+    <string name="login_failed">Login failed. Please try again.</string>
+    <string name="logging_in">Logging in&#8230;</string>
+    <string name="username_email_required">Username or email is required</string>
+    <string name="invalid_username_email">Please enter a valid username or email</string>
+    <string name="password_required">Password is required</string>
+    <string name="password_min_length">Password must be at least 6 characters</string>
+    <string name="invalid_credentials">Invalid username/email or password</string>
+    <string name="remember_me">Remember me</string>
+    <string name="forgot_password">Forgot Password?</string>
+    <string name="register_prompt">Don\'t have an account? Register</string>
+    <string name="username_or_email">Username or Email</string>
+    <string name="password">Password</string>
+    
+    <!-- Registration Strings -->
+    <string name="register">Register</string>
+    <string name="create_account">Create Account</string>
+    <string name="full_name">Full Name</string>
+    <string name="username">Username</string>
+    <string name="email">Email</string>
+    <string name="confirm_password">Confirm Password</string>
+    <string name="already_have_account">Already have an account? Login</string>
+    
+    <!-- Splash Screen Strings -->
+    <string name="app_logo">Campus Expenses Logo</string>
+    <string name="version_placeholder">Version 1.0.0</string>
+    <string name="splash_loading">Loading your data...</string>
+    
+    <!-- Onboarding Strings -->
+    <string name="onboarding_image_description">Onboarding illustration</string>
+    <string name="onboarding_title_placeholder">Welcome</string>
+    <string name="onboarding_description_placeholder">Get started with our app</string>
+    <string name="onboarding_screens">Onboarding screens</string>
+    <string name="onboarding_progress_indicators">Onboarding progress indicators</string>
+    <string name="skip_onboarding">Skip onboarding</string>
+    <string name="next_onboarding_step">Next onboarding step</string>
+    <string name="get_started">Get Started</string>
+    <string name="get_started_button">Get started button</string>
+    
+    <!-- Reports Strings -->
+    <string name="error_load_reports">Failed to load reports</string>
+    <string name="error_initialization">Failed to initialize application</string>
+    
+    <!-- Reset Password Strings -->
+    <string name="reset_password">Reset Password</string>
+    <string name="change_your_password">Change Your Password</string>
+    <string name="current_password">Current Password</string>
+    <string name="current_password_input">Current password input field</string>
+    <string name="new_password">New Password</string>
+    <string name="new_password_input">New password input field</string>
+    <string name="confirm_new_password">Confirm New Password</string>
+    <string name="confirm_new_password_input">Confirm new password input field</string>
+    <string name="update_password">Update Password</string>
+    <string name="error_user_not_found">User not found</string>
+    <string name="error_current_password_incorrect">Current password is incorrect</string>
+    <string name="success_password_updated">Password updated successfully</string>
+    <string name="error_password_update_failed">Failed to update password. Please try again.</string>
+    <string name="error_password_update_exception">An error occurred while updating password</string>
+    <string name="error_current_password_required">Please enter your current password</string>
+    <string name="error_confirm_password_required">Please confirm your new password</string>
+    <string name="error_new_password_same_as_current">New password must be different from current password</string>
+    
+    <!-- Onboarding Strings -->
+    <string name="onboarding_title_track_expenses">Track Your Expenses</string>
+    <string name="onboarding_desc_track_expenses">Keep track of all your campus expenses in one place</string>
+    <string name="onboarding_title_set_budgets">Set Budgets</string>
+    <string name="onboarding_desc_set_budgets">Create budgets for different categories and stay within limits</string>
+    <string name="onboarding_title_view_reports">View Reports</string>
+    <string name="onboarding_desc_view_reports">Get detailed insights about your spending patterns</string>
+    
+    <!-- Budget Strings -->
+    <string name="budget_information">Budget Information</string>
+    <string name="budget_alerts_icon">Budget alerts notification icon</string>
+    
+    <!-- Expense Add/Edit Strings -->
+    <string name="amount">Amount</string>
+    <string name="enter_amount">Enter amount</string>
+    <string name="amount_input">Amount input field</string>
+    <string name="expense_details">Expense Details</string>
+    <string name="description">Description</string>
+    <string name="description_input">Description input field</string>
+    <string name="category">Category</string>
+    <string name="category_selection">Category selection dropdown</string>
+    <string name="date">Date</string>
+    <string name="date_selection">Date selection field</string>
+    <string name="time">Time</string>
+    <string name="now">Now</string>
+    <string name="time_selection">Time selection field</string>
+    <string name="quick_categories">Quick Categories</string>
+    <string name="options">Options</string>
+    <string name="essential_expense">Essential expense</string>
+    <string name="save_expense">Save Expense</string>
+    
+    <!-- Budget Edit Strings -->
+    <string name="current_budget_status">Current Budget Status</string>
+    <string name="placeholder_amount">₫0</string>
+    <string name="current_budget">Current Budget</string>
+    <string name="placeholder_spent">₫0</string>
+    <string name="already_spent">Already Spent</string>
+    <string name="budget_name_input">Budget name input field</string>
+    <string name="budget_amount_input">Budget amount input field</string>
+    <string name="description_optional">Description (Optional)</string>
+    <string name="budget_warning_message">Warning: Reducing budget below current spending may affect your budget tracking</string>
+    <string name="recent_changes">Recent Changes</string>
+    <string name="view_all">View All</string>
+    <string name="view_all_history">View all budget history</string>
+    <string name="update">Update</string>
+    <string name="budget_status_icon">Budget status information icon</string>
+    <string name="warning_icon">Warning icon</string>
+    
+    <!-- Forgot Password Strings -->
+    <string name="forgot_password_title">Forgot Password?</string>
+    <string name="forgot_password_subtitle">Don\'t worry, we\'ll help you reset it</string>
+    <string name="reset_password_instructions">Enter your email address and we\'ll send you a link to reset your password</string>
+    <string name="email_address">Email Address</string>
+    <string name="email_input">Email address input field</string>
+    <string name="send_reset_link">Send Reset Link</string>
+    <string name="reset_link_sent">Reset link has been sent to your email</string>
+    <string name="or">or</string>
+    <string name="remember_password">Remember your password? </string>
+    <string name="sign_in">Sign In</string>
+    <string name="back_to_login">Back to login screen</string>
+    <string name="forgot_password_icon">Forgot password icon</string>
+    <string name="success_icon">Success check icon</string>
+    
+    <!-- Login Strings -->
+    <string name="app_tagline">Track your campus expenses smartly</string>
+    <string name="welcome_back">Welcome Back!</string>
+    <string name="sign_in_to_continue">Sign in to continue to your account</string>
+    <string name="username_email_input">Username or email input field</string>
+    <string name="password_input">Password input field</string>
+    <string name="forgot_password_link">Forgot password link</string>
+    <string name="dont_have_account">Don\'t have an account? </string>
+    <string name="sign_up">Sign Up</string>
+    <string name="register_account">Register new account</string>
+    
+    <!-- Menu Activity Strings -->
+    <string name="main_toolbar">Main application toolbar</string>
+    <string name="main_content_pager">Main content view pager</string>
+    <string name="bottom_navigation">Bottom navigation menu</string>
+    <string name="navigation_drawer">Navigation drawer menu</string>
+    
+    <!-- Navigation Drawer Strings -->
+    <string name="nav_header_desc">Navigation header</string>
+    <string name="nav_header_title">Campus Expenses</string>
+    <string name="nav_header_subtitle">Track your expenses</string>
+    <string name="account">Account</string>
+    <string name="profile">Profile</string>
+    <string name="logout">Logout</string>
+    
+    <!-- Recurring Expense Strings -->
+    <string name="recurring_expense">Recurring Expense</string>
+    <string name="basic_information">Basic Information</string>
+    <string name="recurrence_settings">Recurrence Settings</string>
+    <string name="frequency">Frequency</string>
+    <string name="monthly">Monthly</string>
+    <string name="frequency_selection">Frequency selection dropdown</string>
+    <string name="start_date">Start Date</string>
+    <string name="start_date_selection">Start date selection field</string>
+    <string name="end_date_optional">End Date (Optional)</string>
+    <string name="no_end_date">No end date</string>
+    <string name="end_date_selection">End date selection field</string>
+    <string name="day_of_month">Day of Month</string>
+    <string name="default_day">1</string>
+    <string name="day_of_month_input">Day of month input field</string>
+    <string name="preview">Preview</string>
+    <string name="preview_text">This expense will occur monthly on the 1st, starting today</string>
+    <string name="preview_icon">Preview icon</string>
+    <string name="remind_me_before_due">Remind me before due</string>
+    <string name="notification_description">Get notified 1 day before the expense is due</string>
+    <string name="reminder_switch">Reminder notification switch</string>
+    <string name="save_recurring">Save Recurring</string>
+    
+    <!-- Register Strings -->
+    <string name="join_campus_expense">Join Campus Expense tracking today</string>
+    <string name="full_name_input">Full name input field</string>
+    <string name="username_input">Username input field</string>
+    <string name="phone_number_optional">Phone Number (Optional)</string>
+    <string name="phone_input">Phone number input field</string>
+    <string name="confirm_password_input">Confirm password input field</string>
+    <string name="terms_checkbox">Terms and conditions agreement checkbox</string>
+    <string name="i_agree_to_the">I agree to the </string>
+    <string name="terms_conditions">Terms &amp; Conditions</string>
+    <string name="terms_conditions_link">Terms and conditions link</string>
+    <string name="login_account_link">Login to existing account</string>
+    <string name="register_icon">Register account icon</string>
+    
+    <!-- Reports Strings -->
+    <string name="time_period">Time Period</string>
+    <string name="custom">Custom</string>
+    <string name="from_date">From Date</string>
+    <string name="to_date">To Date</string>
+    <string name="from_date_selection">From date selection field</string>
+    <string name="to_date_selection">To date selection field</string>
+    <string name="total_expenses">Total Expenses</string>
+    <string name="daily_average">Daily Average</string>
+    <string name="transactions">Transactions</string>
+    <string name="expenses_by_category">Expenses by Category</string>
+    <string name="bar_chart">Bar Chart</string>
+    <string name="chart_placeholder">Chart will be displayed here</string>
+    <string name="pie_chart_icon">Pie chart icon</string>
+    <string name="category_breakdown">Category Breakdown</string>
+    <string name="spending_trends">Spending Trends</string>
+    <string name="trend_chart_placeholder">Trend chart will be displayed here</string>
+    <string name="trend_chart_icon">Trend chart icon</string>
+    <string name="export_pdf">Export PDF</string>
+    <string name="share_report">Share Report</string>
+    
+    <!-- Feedback Dialog Strings -->
+    <string name="subject">Subject</string>
+    <string name="feedback_subject_input">Feedback subject input field</string>
+    <string name="your_feedback">Your Feedback</string>
+    <string name="feedback_helper_text">Tell us what you think or report any issues</string>
+    <string name="feedback_message_input">Feedback message input field</string>
+    <string name="feedback_type">Feedback Type</string>
+    <string name="feedback_type_label">Feedback type selection label</string>
+    <string name="feedback_type_selection">Feedback type selection</string>
+    <string name="bug_report">Bug Report</string>
+    <string name="bug_report_option">Bug report feedback option</string>
+    <string name="feature_request">Feature Request</string>
+    <string name="feature_request_option">Feature request feedback option</string>
+    <string name="general_feedback">General Feedback</string>
+    <string name="general_feedback_option">General feedback option</string>
+    
+    <!-- Budget Fragment Strings -->
+    <string name="monthly_budget_overview">Monthly Budget Overview</string>
+    <string name="total_budget_amount">Total budget amount</string>
+    <string name="budget_used_amount">Budget used amount</string>
+    <string name="used">Used</string>
+    <string name="overall_budget_progress">Overall budget progress</string>
+    <string name="create_budget">Create Budget</string>
+    <string name="create_new_budget">Create new budget</string>
+    <string name="view_report">View Report</string>
+    <string name="view_budget_report">View budget report</string>
+    <string name="budget_categories">Budget Categories</string>
+    <string name="all_categories">All Categories</string>
+    <string name="filter_budget_categories">Filter budget categories</string>
+    <string name="budget_categories_list">Budget categories list</string>
+    <string name="add_new_budget">Add new budget</string>
+    
+    <!-- Home Fragment Strings -->
+    <string name="student_name_placeholder">Student Name</string>
+    <string name="total_spent_amount">Total spent amount</string>
+    <string name="budget_remaining_amount">Budget remaining amount</string>
+    <string name="remaining">Remaining</string>
+    <string name="budget_progress_bar">Budget progress bar</string>
+    <string name="budget_progress_default">0% of budget used</string>
+    <string name="quick_actions">Quick Actions</string>
+    <string name="add_expense_card">Add expense card</string>
+    <string name="set_budget_card">Set budget card</string>
+    <string name="set_budget">Set Budget</string>
+    <string name="view_reports_card">View reports card</string>
+    <string name="settings_card">Settings card</string>
+    <string name="spending_overview">Spending Overview</string>
+    <string name="spending_overview_chart">Spending overview chart</string>
+    <string name="recent_expenses">Recent Expenses</string>
+    <string name="view_all_expenses">View all expenses</string>
+    <string name="recent_expenses_list">Recent expenses list</string>
+    
+    <!-- Settings Fragment Strings -->
+    <string name="profile_avatar">Profile avatar</string>
+    <string name="student_email_placeholder">student@example.com</string>
+    <string name="edit_profile">Edit profile</string>
+    <string name="change_password_option">Change password option</string>
+    <string name="change_password_icon">Change password icon</string>
+    <string name="change_password">Change Password</string>
+    <string name="update_account_password">Update your account password</string>
+    <string name="navigate_icon">Navigate icon</string>
+    <string name="backup_sync_option">Backup and sync option</string>
+    <string name="backup_sync_icon">Backup and sync icon</string>
+    <string name="backup_sync">Backup &amp; Sync</string>
+    <string name="sync_data_description">Sync your data across devices</string>
+    <string name="backup_sync_toggle">Backup and sync toggle</string>
+    <string name="preferences">Preferences</string>
+    <string name="currency_selection">Currency selection</string>
+    <string name="currency_icon">Currency icon</string>
+    <string name="currency">Currency</string>
+    <string name="default_currency_vnd">Vietnamese Dong (VND)</string>
+    <string name="notifications_setting">Notifications setting</string>
+    <string name="notifications_icon">Notifications icon</string>
+    <string name="budget_notifications">Budget Notifications</string>
+    <string name="budget_notifications_description">Get notified when budget limits are reached</string>
+    <string name="notifications_toggle">Notifications toggle</string>
+    <string name="support">Support</string>
+    <string name="send_feedback_option">Send feedback option</string>
+    <string name="feedback_icon">Feedback icon</string>
+    <string name="send_feedback">Send Feedback</string>
+    <string name="feedback_description">Help us improve the app</string>
+    <string name="privacy_policy_option">Privacy policy option</string>
+    <string name="privacy_icon">Privacy icon</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="privacy_policy_description">Read our privacy policy</string>
+    <string name="help_faq_option">Help and FAQ option</string>
+    <string name="help_icon">Help icon</string>
+    <string name="help_faq">Help &amp; FAQ</string>
+    <string name="about_option">About option</string>
+    <string name="info_icon">Info icon</string>
+    <string name="about_campus_expense">About Campus Expense</string>
+    
+    <!-- Navigation Drawer Header Strings -->
+    <string name="user_avatar">User avatar</string>
+    <string name="user_name_description">User name</string>
+    <string name="user_email_description">User email address</string>
+    <string name="member_since_placeholder">Member since January 2024</string>
+    <string name="app_icon">App icon</string>
+    <string name="app_name_full">Campus Expenses Tracker</string>
+    <string name="app_version">v1.0.0</string>
+    <string name="edit_profile_button">Edit profile button</string>
+    
+    <!-- Budget Category Item Strings -->
+    <string name="budget_category_item">Budget category item</string>
+    <string name="category_icon">Category icon</string>
+    <string name="category_name_description">Category name</string>
+    <string name="default_budget_amount">₫2,000,000</string>
+    <string name="budget_amount_description">Budget amount</string>
+    <string name="budget_on_track">On Track</string>
+    <string name="spent_amount_placeholder">Spent: ₫600,000</string>
+    <string name="remaining_amount_placeholder">Remaining: ₫1,400,000</string>
+    <string name="budget_progress_description">Budget usage progress</string>
+    <string name="budget_usage_percentage">30% used</string>
+    <string name="edit_budget_button">Edit budget button</string>
+    <string name="details">Details</string>
+    <string name="view_details_button">View details button</string>
+    
+    <!-- Category Item Strings -->
+    <string name="category_item_card">Category item card</string>
+    <string name="category_color_indicator">Category color indicator</string>
+    <string name="system_category">System category</string>
+    <string name="active_category">Active category</string>
+    <string name="category_name">Category Name</string>
+    <string name="category_description">Category description</string>
+    <string name="category_description_text">Category description text</string>
+    <string name="average_amount_placeholder">Avg: ₫50,000</string>
+    <string name="total_amount_placeholder">₫500,000</string>
+    <string name="total_spent_description">Total spent amount</string>
+    <string name="expense_count_placeholder">25 expenses</string>
+    
+    <!-- Category Breakdown Item Strings -->
+    <string name="category_breakdown_item">Category breakdown item</string>
+    <string name="category_food_dining">Food &amp; Dining</string>
+    <string name="default_category_amount">₫1,200,000</string>
+    <string name="category_amount_description">Category amount</string>
+    <string name="category_progress_description">Category spending progress</string>
+    <string name="default_category_percentage">65%</string>
+    <string name="category_percentage_description">Category percentage</string>
+    
+    <!-- Expense Detailed Item Strings -->
+    <string name="expense_item_card">Expense item card</string>
+    <string name="expense_title_placeholder">Lunch at cafeteria</string>
+    <string name="expense_title_description">Expense title</string>
+    <string name="category_placeholder">Food &amp; Dining</string>
+    <string name="expense_category_description">Expense category</string>
+    <string name="expense_amount_description">Expense amount</string>
+    <string name="more_options">More options</string>
+    <string name="description_placeholder">Had lunch with friends at the university cafeteria</string>
+    <string name="date_placeholder">Today, Dec 15</string>
+    <string name="time_placeholder">12:30 PM</string>
+    <string name="payment_cash">Cash</string>
+    <string name="location_placeholder">University Cafeteria</string>
+    <string name="vendor_placeholder">Campus Food Court</string>
+    <string name="essential_indicator">Essential expense indicator</string>
+    <string name="essential">Essential</string>
+    <string name="essential_label">Essential expense label</string>
+    <string name="recurring_indicator">Recurring expense indicator</string>
+    <string name="recurring">Recurring</string>
+    <string name="recurring_label">Recurring expense label</string>
+    
+    <!-- Expense Recent Item Strings -->
+    <string name="recent_expense_item">Recent expense item</string>
+    <string name="date_short_placeholder">Dec 15</string>
+    <string name="bullet_separator"> • </string>
+    
+    <!-- Notification Item Strings -->
+    <string name="notification_item">Notification item</string>
+    <string name="notification_icon">Notification icon</string>
+    <string name="notification_title_placeholder">Budget Alert</string>
+    <string name="notification_title_description">Notification title</string>
+    <string name="priority_indicator">Priority indicator</string>
+    <string name="unread_indicator">Unread notification indicator</string>
+    <string name="notification_message_placeholder">You have exceeded 80% of your monthly food budget. Consider reviewing your spending.</string>
+    <string name="notification_message_description">Notification message</string>
+    <string name="notification_type_budget_alert">Budget Alert</string>
+    <string name="notification_type_description">Notification type</string>
+    <string name="notification_time_placeholder">2 hours ago</string>
+    <string name="notification_time_description">Notification time</string>
+    
+    <!-- Empty State Strings -->
+    <string name="empty_state_container">Empty state container</string>
+    <string name="empty_state_icon">Empty state icon</string>
+    <string name="empty_state_title">No Data Found</string>
+    <string name="empty_state_title_description">Empty state title</string>
+    <string name="empty_state_description">There are no items to display at the moment. Start by adding your first item.</string>
+    <string name="empty_state_description_description">Empty state description</string>
+    <string name="add_item">Add Item</string>
+    <string name="add_item_action">Add new item</string>
+    
+    <!-- Onboarding Item Strings -->
+    
+    <!-- Error State Strings -->
+    <string name="error_state_container">Error state container</string>
+    <string name="error_state_icon">Error state icon</string>
+    <string name="error_state_title">Something went wrong</string>
+    <string name="error_state_title_description">Error state title</string>
+    <string name="error_state_description">We encountered an unexpected error. Please try again or report the issue if it persists.</string>
+    <string name="error_state_description_description">Error state description</string>
+    <string name="error_state_actions">Error state action buttons</string>
+    <string name="retry_action">Retry action</string>
+    <string name="report_issue">Report Issue</string>
+    <string name="report_issue_action">Report issue action</string>
+    
+    <!-- Loading State Strings -->
+    <string name="loading_state_container">Loading state container</string>
+    <string name="loading_indicator">Loading indicator</string>
+    <string name="loading_title">Loading</string>
+    <string name="loading_title_description">Loading title</string>
+    <string name="loading_description">Please wait while we load your data...</string>
+    <string name="loading_description_description">Loading description</string>
+    
+    <!-- Bottom Navigation Strings -->
+    <string name="nav_home">Home</string>
+    <string name="nav_home_description">Navigate to home screen</string>
+    <string name="nav_expenses">Expenses</string>
+    <string name="nav_expenses_description">Navigate to expenses screen</string>
+    <string name="nav_budgets">Budgets</string>
+    <string name="nav_budgets_description">Navigate to budgets screen</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_settings_description">Navigate to settings screen</string>
+    
+    <!-- Drawer Navigation Strings -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_recurring_expenses">Recurring Expenses</string>
+    <string name="nav_section_analytics">Analytics &amp; Reports</string>
+    <string name="nav_reports_analytics">Reports &amp; Analytics</string>
+    <string name="nav_spending_trends">Spending Trends</string>
+    <string name="nav_section_tools">Tools</string>
+    <string name="nav_manage_categories">Manage Categories</string>
+    <string name="nav_export_data">Export Data</string>
+    <string name="nav_backup_sync">Backup &amp; Sync</string>
+    <string name="nav_section_support_settings">Support &amp; Settings</string>
+    <string name="nav_help_faq">Help &amp; FAQ</string>
+    <string name="nav_send_feedback">Send Feedback</string>
+    <string name="nav_about">About</string>
+    <string name="nav_logout">Logout</string>
+    
+    <!-- Edit Budget Menu Strings -->
+    <string name="action_duplicate_budget">Duplicate Budget</string>
+    <string name="action_duplicate_budget_description">Create a copy of this budget</string>
+    <string name="action_view_history">View History</string>
+    <string name="action_view_history_description">View budget change history</string>
+    <string name="action_reset_budget">Reset Budget</string>
+    <string name="action_reset_budget_description">Reset budget to original amount</string>
+    
+    <!-- Expense Add Menu Strings -->
+    <string name="action_clear_form">Clear Form</string>
+    <string name="action_clear_form_description">Clear all form fields</string>
+    <string name="action_save_draft">Save Draft</string>
+    <string name="action_save_draft_description">Save expense as draft</string>
+    <string name="action_take_photo">Take Photo</string>
+    <string name="action_take_photo_description">Take a photo of receipt</string>
+    <string name="action_choose_from_gallery">Choose from Gallery</string>
+    <string name="action_choose_from_gallery_description">Select receipt image from gallery</string>
+    
+    <!-- Missing Strings -->
+    <string name="select_category_description">Select expense category</string>
+    <string name="password_minimum_length">Password must be at least 8 characters</string>
+
+    <string name="this_week">This Week</string>
+    <string name="this_month">This Month</string>
+    <string name="this_year">This Year</string>
+    <string name="empty_expenses_message">No expenses found. Start by adding your first expense!</string>
+    <string name="view_reports">View Reports</string>
+    <string name="budget_item_card">Budget item card</string>
+    <string name="budget_name_description">Budget name</string>
+    <string name="budget_name_placeholder">Budget Name</string>
+    <string name="alert_indicator">Alert indicator</string>
+    <string name="status_indicator">Status indicator</string>
+    <string name="status_active">Active</string>
+    <string name="budget_description_placeholder">Budget description</string>
+    <string name="budget">Budget</string>
+    <string name="spent">Spent</string>
+    <string name="default_spent_amount">$0.00</string>
+    <string name="default_remaining_amount">$0.00</string>
+    <string name="default_percentage">0%</string>
+    <string name="budget_history_item">Budget history item</string>
+    <string name="budget_change_icon">Budget change icon</string>
+    <string name="budget_change_description">Budget change description</string>
+    <string name="budget_increased">Budget increased</string>
+    <string name="budget_change_date">Budget change date</string>
+    <string name="days_ago_placeholder">2 days ago</string>
+    <string name="budget_amount_change">Budget amount change</string>
+    <string name="amount_change_placeholder">+$100.00</string>
+    <string name="onboarding_screen">Onboarding screen</string>
+    <string name="onboarding_title_description">Onboarding title</string>
+    <string name="onboarding_description_description">Onboarding description</string>
+    <string name="error_invalid_password">Invalid password format</string>
+    
+</resources>

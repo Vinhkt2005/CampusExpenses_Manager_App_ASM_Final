@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- Search -->
+    <item
+        android:id="@+id/action_search"
+        android:icon="@drawable/search_24dp"
+        android:title="@string/search"
+        app:showAsAction="ifRoom"
+        app:actionViewClass="androidx.appcompat.widget.SearchView" />
+
+    <!-- Filter -->
+    <item
+        android:id="@+id/action_filter"
+        android:icon="@drawable/filter_list_24dp"
+        android:title="@string/filter"
+        app:showAsAction="ifRoom" />
+
+    <!-- Sort -->
+    <item
+        android:id="@+id/action_sort"
+        android:icon="@drawable/sort_24dp"
+        android:title="@string/sort"
+        app:showAsAction="ifRoom" />
+
+    <!-- More options -->
+    <item
+        android:id="@+id/action_more"
+        android:icon="@drawable/more_vert_24dp"
+        android:title="More"
+        app:showAsAction="always" />
+
+</menu>

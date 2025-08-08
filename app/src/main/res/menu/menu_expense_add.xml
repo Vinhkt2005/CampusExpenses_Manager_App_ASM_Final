@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- Form Actions -->
+    <group android:id="@+id/group_form_actions">
+        <item
+            android:id="@+id/action_clear"
+            android:title="Clear Form"
+            android:icon="@drawable/clear_24dp"
+            app:showAsAction="ifRoom"
+            android:contentDescription="Clear all form fields" />
+
+        <item
+            android:id="@+id/action_save_draft"
+            android:title="Save Draft"
+            android:icon="@drawable/save_24dp"
+            app:showAsAction="never"
+            android:contentDescription="Save expense as draft" />
+    </group>
+
+    <!-- Receipt Actions -->
+    <group android:id="@+id/group_receipt_actions">
+        <item
+            android:id="@+id/action_camera"
+            android:title="Take Photo"
+            android:icon="@drawable/camera_24dp"
+            app:showAsAction="never"
+            android:contentDescription="Take a photo of receipt" />
+
+        <item
+            android:id="@+id/action_gallery"
+            android:title="Choose from Gallery"
+            android:icon="@drawable/image_24dp"
+            app:showAsAction="never"
+            android:contentDescription="Select receipt image from gallery" />
+    </group>
+
+</menu>

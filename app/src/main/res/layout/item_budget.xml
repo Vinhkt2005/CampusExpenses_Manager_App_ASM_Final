@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/spacing_sm"
+    app:cardCornerRadius="@dimen/card_corner_radius"
+    app:cardElevation="@dimen/card_elevation"
+    android:background="?attr/selectableItemBackground">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/spacing_lg">
+
+        <!-- Budget Header - Name and Amount -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="@dimen/spacing_sm">
+
+            <TextView
+                android:id="@+id/tvBudgetName"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Food Budget"
+                style="@style/TextTitle"
+                android:textStyle="bold" />
+
+            <!-- Alert Icon -->
+            <ImageView
+                android:id="@+id/ivAlertIcon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/warning_24dp"
+                android:layout_marginEnd="@dimen/spacing_xs"
+                android:visibility="gone"
+                android:contentDescription="Budget alert icon" />
+
+            <TextView
+                android:id="@+id/tvBudgetAmount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="1.000.000 VND"
+                style="@style/TextBody"
+                android:textStyle="bold"
+                android:textColor="@color/primary" />
+
+        </LinearLayout>
+
+        <!-- Description (if exists) -->
+        <TextView
+            android:id="@+id/tvBudgetDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Monthly food and dining budget"
+            style="@style/TextCaption"
+            android:textColor="@color/text_secondary"
+            android:layout_marginBottom="@dimen/spacing_sm"
+            android:visibility="gone" />
+
+        <!-- Date & Time Info -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="@dimen/spacing_sm">
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:src="@drawable/schedule_24dp"
+                app:tint="@color/text_secondary"
+                android:layout_marginEnd="@dimen/spacing_xs" />
+
+            <TextView
+                android:id="@+id/tvBudgetDateTime"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="07/08/2025 - 14:30"
+                style="@style/TextCaption"
+                android:textColor="@color/text_secondary" />
+
+            <!-- Budget Usage Percentage -->
+            <TextView
+                android:id="@+id/tvBudgetUsage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="65%"
+                style="@style/TextCaption"
+                android:textStyle="bold"
+                android:textColor="@color/primary"
+                android:background="@drawable/bg_chip"
+                android:paddingHorizontal="@dimen/spacing_sm"
+                android:paddingVertical="@dimen/spacing_xs" />
+
+        </LinearLayout>
+
+        <!-- Budget Progress Bar -->
+        <ProgressBar
+            android:id="@+id/progressBudgetUsage"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="6dp"
+            android:layout_marginBottom="@dimen/spacing_sm"
+            android:max="100"
+            android:progress="65"
+            android:progressTint="@color/primary"
+            android:progressBackgroundTint="@color/surface_variant" />
+
+        <!-- Action Buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="end"
+            android:layout_marginTop="@dimen/spacing_md">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEditBudget"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/edit"
+                android:textColor="@color/primary"
+                android:layout_marginEnd="@dimen/spacing_sm"
+                app:icon="@drawable/edit_24dp"
+                app:iconTint="@color/primary"
+                app:iconGravity="textStart" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDeleteBudget"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/delete"
+                android:textColor="@color/error"
+                app:icon="@drawable/delete_24dp"
+                app:iconTint="@color/error"
+                app:iconGravity="textStart" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

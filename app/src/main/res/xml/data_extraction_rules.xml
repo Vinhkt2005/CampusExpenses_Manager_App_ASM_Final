@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+   Data extraction rules for Campus Expenses App (Android 12+)
+   Controls what data is included in cloud backup and device transfer
+   See https://developer.android.com/about/versions/12/backup-restore#xml-changes
+   for details.
+-->
+<data-extraction-rules>
+    <!-- Cloud Backup Rules (Google Drive, etc.) -->
+    <cloud-backup>
+        <!-- Include user data that should be backed up to cloud -->
+        
+        <!-- Include user preferences and app settings -->
+        <include domain="sharedpref" path="user_preferences.xml" />
+        <include domain="sharedpref" path="app_settings.xml" />
+        <include domain="sharedpref" path="theme_settings.xml" />
+        <include domain="sharedpref" path="notification_settings.xml" />
+        <include domain="sharedpref" path="currency_settings.xml" />
+        <include domain="sharedpref" path="backup_settings.xml" />
+        
+        <!-- Include expense data (main app functionality) -->
+        <include domain="database" path="expenses.db" />
+        <include domain="database" path="budgets.db" />
+        <include domain="database" path="categories.db" />
+        <include domain="database" path="user_data.db" />
+        
+        <!-- Include exported data and reports -->
+        <include domain="file" path="exports/" />
+        <include domain="file" path="reports/" />
+        <include domain="file" path="user_documents/" />
+        
+        <!-- Include small receipt images (under size limit) -->
+        <include domain="external" path="receipts/" />
+    </cloud-backup>
+    
+    <!-- Device Transfer Rules (Device-to-Device transfer) -->
+    <device-transfer>
+        <!-- Include more data for device transfer (more secure than cloud) -->
+        
+        <!-- Include all user preferences and settings -->
+        <include domain="sharedpref" path="." />
+        
+        <!-- Include all databases -->
+        <include domain="database" path="." />
+        
+        <!-- Include all user files -->
+        <include domain="file" path="." />
+        
+        <!-- Include external files -->
+        <include domain="external" path="." />
+    </device-transfer>
+</data-extraction-rules>

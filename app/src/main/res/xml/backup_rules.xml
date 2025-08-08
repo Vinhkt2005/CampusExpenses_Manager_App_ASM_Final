@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+   Backup rules for Campus Expenses App
+   Defines what data should be backed up and restored
+   See https://developer.android.com/guide/topics/data/autobackup
+   for details.
+   Note: This file is ignored for devices older than API 31
+   See https://developer.android.com/about/versions/12/backup-restore
+-->
+<full-backup-content>
+    <!-- Include user preferences and settings -->
+    <include domain="sharedpref" path="." />
+    
+    <!-- Include app database (expenses, budgets, categories) -->
+    <include domain="database" path="." />
+    
+    <!-- Include internal app files -->
+    <include domain="file" path="." />
+    
+    <!-- Include external files (exported data, receipts) -->
+    <include domain="external" path="." />
+    
+    <!-- Security Exclusions - DO NOT BACKUP -->
+    
+    <!-- Exclude authentication tokens and sensitive credentials -->
+    <exclude domain="sharedpref" path="auth_tokens.xml" />
+    <exclude domain="sharedpref" path="user_credentials.xml" />
+    <exclude domain="sharedpref" path="biometric_keys.xml" />
+    <exclude domain="sharedpref" path="encryption_keys.xml" />
+    
+    <!-- Exclude device-specific settings -->
+    <exclude domain="sharedpref" path="device_settings.xml" />
+    <exclude domain="sharedpref" path="device_id.xml" />
+    <exclude domain="sharedpref" path="installation_id.xml" />
+    
+    <!-- Exclude temporary and cache files -->
+    <exclude domain="file" path="temp/" />
+    <exclude domain="file" path="cache/" />
+    <exclude domain="file" path="logs/" />
+    <exclude domain="file" path="crash_reports/" />
+    
+    <!-- Exclude sensitive financial data if configured -->
+    <exclude domain="database" path="sensitive_transactions.db" />
+    <exclude domain="file" path="encrypted_backups/" />
+    
+    <!-- Exclude large media files that can be re-downloaded -->
+    <exclude domain="file" path="downloaded_receipts/" />
+    <exclude domain="external" path="large_attachments/" />
+    
+    <!-- Exclude session and temporary authentication data -->
+    <exclude domain="sharedpref" path="session_data.xml" />
+    <exclude domain="sharedpref" path="temp_auth.xml" />
+    <exclude domain="file" path="session_cache/" />
+    
+    <!-- Exclude analytics and tracking data -->
+    <exclude domain="sharedpref" path="analytics.xml" />
+    <exclude domain="sharedpref" path="firebase_analytics.xml" />
+    <exclude domain="file" path="analytics_cache/" />
+    
+    <!-- Exclude notification tokens (device-specific) -->
+    <exclude domain="sharedpref" path="fcm_token.xml" />
+    <exclude domain="sharedpref" path="notification_settings.xml" />
+    
+    <!-- Exclude debug and development files -->
+    <exclude domain="file" path="debug/" />
+    <exclude domain="file" path="test_data/" />
+    <exclude domain="database" path="test.db" />
+    
+</full-backup-content>

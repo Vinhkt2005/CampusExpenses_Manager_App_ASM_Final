@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="@dimen/spacing_xxl"
+    android:contentDescription="@string/loading_state_container">
+
+    <!-- Loading Animation -->
+    <com.google.android.material.progressindicator.CircularProgressIndicator
+        android:id="@+id/progressLoading"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:indeterminate="true"
+        app:indicatorColor="@color/primary"
+        app:trackColor="@color/primary_light"
+        app:indicatorSize="@dimen/progress_indicator_size"
+        app:trackThickness="@dimen/progress_track_thickness"
+        android:layout_marginBottom="@dimen/spacing_lg"
+        android:contentDescription="@string/loading_indicator"
+        android:importantForAccessibility="yes" />
+
+    <!-- Loading Title -->
+    <TextView
+        android:id="@+id/tvLoadingTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/loading_title"
+        style="@style/TextTitle"
+        android:textColor="@color/text_primary"
+        android:layout_marginBottom="@dimen/spacing_sm"
+        android:contentDescription="@string/loading_title_description" />
+
+    <!-- Loading Description -->
+    <TextView
+        android:id="@+id/tvLoadingDescription"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/spacing_lg"
+        android:text="@string/loading_description"
+        style="@style/TextBody"
+        android:textColor="@color/text_secondary"
+        android:textAlignment="center"
+        android:contentDescription="@string/loading_description_description" />
+
+</LinearLayout>

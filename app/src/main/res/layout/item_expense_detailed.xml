@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/spacing_sm"
+    app:cardCornerRadius="@dimen/card_radius"
+    app:cardElevation="@dimen/card_elevation"
+    style="@style/CardStyle"
+    android:clickable="true"
+    android:focusable="true"
+    android:contentDescription="@string/expense_item_card">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/spacing_md">
+
+        <!-- Header Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:id="@+id/ivCategory"
+                android:layout_width="@dimen/icon_size_lg"
+                android:layout_height="@dimen/icon_size_lg"
+                android:layout_marginEnd="@dimen/spacing_md"
+                android:src="@drawable/more_horiz_24dp"
+                android:contentDescription="@string/category_icon" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/expense_title_placeholder"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/on_surface"
+                    android:contentDescription="@string/expense_title_description" />
+
+                <TextView
+                    android:id="@+id/tvCategory"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/category_placeholder"
+                    android:textSize="12sp"
+                    android:textColor="@color/on_surface_variant"
+                    android:contentDescription="@string/expense_category_description" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvAmount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/default_amount_vnd"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/on_surface"
+                android:layout_marginEnd="@dimen/spacing_sm"
+                android:contentDescription="@string/expense_amount_description" />
+
+            <ImageView
+                android:id="@+id/ivMore"
+                android:layout_width="@dimen/icon_size_md"
+                android:layout_height="@dimen/icon_size_md"
+                android:src="@drawable/more_vert_24dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/more_options" />
+
+        </LinearLayout>
+
+        <!-- Description -->
+        <TextView
+            android:id="@+id/tvDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:text="@string/description_placeholder"
+            android:textSize="14sp"
+            android:textColor="@color/on_surface_variant"
+            android:visibility="gone"
+            android:contentDescription="@string/expense_description" />
+
+        <!-- Date and Time Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/tvDate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/date_placeholder"
+                android:textSize="12sp"
+                android:textColor="@color/on_surface_variant"
+                android:drawableStart="@drawable/calendar_today_24dp"
+                android:drawablePadding="@dimen/spacing_xs"
+                android:gravity="center_vertical"
+                android:contentDescription="@string/expense_date" />
+
+            <TextView
+                android:id="@+id/tvTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_md"
+                android:text="@string/time_placeholder"
+                android:textSize="12sp"
+                android:textColor="@color/on_surface_variant"
+                android:drawableStart="@drawable/schedule_24dp"
+                android:drawablePadding="@dimen/spacing_xs"
+                android:gravity="center_vertical"
+                android:contentDescription="@string/expense_time" />
+
+        </LinearLayout>
+
+        <!-- Additional Info Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/tvPaymentMethod"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/payment_cash"
+                android:textSize="11sp"
+                android:textColor="@color/on_surface_variant"
+                android:background="@drawable/bg_chip"
+                android:padding="@dimen/spacing_xs"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tvLocation"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_sm"
+                android:text="@string/location_placeholder"
+                android:textSize="11sp"
+                android:textColor="@color/on_surface_variant"
+                android:drawableStart="@drawable/location_on_24dp"
+                android:drawablePadding="@dimen/spacing_xs"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tvVendor"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_sm"
+                android:text="@string/vendor_placeholder"
+                android:textSize="11sp"
+                android:textColor="@color/on_surface_variant"
+                android:drawableStart="@drawable/store_24dp"
+                android:drawablePadding="@dimen/spacing_xs"
+                android:visibility="gone" />
+
+        </LinearLayout>
+
+        <!-- Indicators Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <View
+                android:id="@+id/indicatorEssential"
+                android:layout_width="@dimen/indicator_size"
+                android:layout_height="@dimen/indicator_size"
+                android:background="@drawable/circle_red"
+                android:visibility="gone"
+                android:contentDescription="@string/essential_indicator" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_xs"
+                android:text="@string/essential"
+                android:textSize="10sp"
+                android:textColor="@color/error"
+                android:visibility="gone"
+                android:id="@+id/tvEssentialLabel"
+                android:contentDescription="@string/essential_label" />
+
+            <View
+                android:id="@+id/indicatorRecurring"
+                android:layout_width="@dimen/indicator_size"
+                android:layout_height="@dimen/indicator_size"
+                android:layout_marginStart="@dimen/spacing_md"
+                android:background="@drawable/circle_blue"
+                android:visibility="gone"
+                android:contentDescription="@string/recurring_indicator" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_xs"
+                android:text="@string/recurring"
+                android:textSize="10sp"
+                android:textColor="@color/primary"
+                android:visibility="gone"
+                android:id="@+id/tvRecurringLabel"
+                android:contentDescription="@string/recurring_label" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

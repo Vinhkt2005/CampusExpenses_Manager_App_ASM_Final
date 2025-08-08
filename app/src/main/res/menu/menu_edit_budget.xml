@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    
+    <!-- Budget Actions -->
+    <group android:id="@+id/group_budget_actions">
+        <item
+            android:id="@+id/action_duplicate"
+            android:title="Duplicate Budget"
+            android:icon="@drawable/content_copy_24dp"
+            app:showAsAction="never"
+            android:contentDescription="Create a copy of this budget" />
+        
+        <item
+            android:id="@+id/action_history"
+            android:title="View History"
+            android:icon="@drawable/history_24dp"
+            app:showAsAction="never"
+            android:contentDescription="View budget change history" />
+    </group>
+    
+    <!-- Destructive Actions -->
+    <group android:id="@+id/group_destructive_actions">
+        <item
+            android:id="@+id/action_reset"
+            android:title="Reset Budget"
+            android:icon="@drawable/refresh_24dp"
+            app:showAsAction="never"
+            android:contentDescription="Reset budget to original amount" />
+    </group>
+    
+</menu>

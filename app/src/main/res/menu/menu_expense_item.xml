@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    
+    <!-- Primary Actions -->
+    <group android:id="@+id/group_primary_actions">
+        <item
+            android:id="@+id/action_edit"
+            android:title="@string/action_edit"
+            android:icon="@drawable/edit_24dp"
+            app:showAsAction="never"
+            android:contentDescription="@string/action_edit_expense_description" />
+    </group>
+    
+    <!-- Destructive Actions -->
+    <group android:id="@+id/group_destructive_actions">
+        <item
+            android:id="@+id/action_delete"
+            android:title="@string/action_delete"
+            android:icon="@drawable/delete_24dp"
+            app:showAsAction="never"
+            android:contentDescription="@string/action_delete_expense_description" />
+    </group>
+    
+</menu>

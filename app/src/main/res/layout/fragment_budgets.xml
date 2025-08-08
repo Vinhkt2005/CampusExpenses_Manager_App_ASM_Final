@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    tools:context=".BudgetsFragment">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_md">
+
+            <!-- Budget Overview Card -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/DashboardCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/spacing_lg">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/spacing_md">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/monthly_budget_overview"
+                        style="@style/TextTitle"
+                        android:layout_marginBottom="@dimen/spacing_md" />
+
+                    <!-- Total Budget Only -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center">
+
+                        <TextView
+                            android:id="@+id/tvTotalBudget"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/default_amount_vnd"
+                            style="@style/TextBody"
+                            android:textStyle="bold"
+                            android:textSize="18sp"
+                            android:textColor="@color/primary"
+                            android:contentDescription="@string/total_budget_amount" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/total_budget"
+                            style="@style/TextCaption"
+                            android:layout_marginTop="4dp" />
+
+                    </LinearLayout>
+
+                    <!-- Overall Progress -->
+                    <ProgressBar
+                        android:id="@+id/progressOverallBudget"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/budget_progress_height"
+                        android:layout_marginTop="@dimen/spacing_md"
+                        android:progressTint="@color/primary"
+                        android:progressBackgroundTint="@color/surface_variant"
+                        android:progress="0"
+                        android:max="100"
+                        android:contentDescription="@string/overall_budget_progress" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Action Buttons -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:weightSum="2"
+                android:layout_marginBottom="@dimen/spacing_lg">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCreateBudget"
+                    style="@style/ButtonPrimary"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="@dimen/spacing_sm"
+                    android:text="@string/create_budget"
+                    app:icon="@drawable/add_24dp"
+                    android:minHeight="48dp"
+                    android:contentDescription="@string/create_new_budget" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnBudgetReport"
+                    style="@style/ButtonSecondary"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="@dimen/spacing_sm"
+                    android:text="@string/view_report"
+                    app:icon="@drawable/analytics_24dp"
+                    android:minHeight="48dp"
+                    android:contentDescription="@string/view_budget_report" />
+
+            </LinearLayout>
+
+            <!-- Budget Categories Header -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="@dimen/spacing_md">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/budget_categories"
+                    style="@style/TextTitle" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipBudgetFilter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/all_categories"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:minHeight="48dp"
+                    android:contentDescription="@string/filter_budget_categories" />
+
+            </LinearLayout>
+
+            <!-- Budget Categories List -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvBudget"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                tools:listitem="@layout/item_budget_category"
+                android:contentDescription="@string/budget_categories_list" />
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Floating Action Button -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabAddBudget"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="@dimen/spacing_md"
+        android:src="@drawable/add_24dp"
+        app:tint="@color/text_on_primary"
+        app:backgroundTint="@color/secondary"
+        android:contentDescription="@string/add_new_budget" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

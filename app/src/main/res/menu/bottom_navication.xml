@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/menu_home"
+        android:title="@string/nav_home"
+        android:icon="@drawable/home_24dp"
+        android:contentDescription="@string/nav_home_description" />
+    <item
+        android:id="@+id/menu_expenses"
+        android:title="@string/nav_expenses"
+        android:icon="@drawable/payments_24dp"
+        android:contentDescription="@string/nav_expenses_description" />
+    <item
+        android:id="@+id/menu_budgets"
+        android:title="@string/nav_budgets"
+        android:icon="@drawable/balance_wallet_24dp"
+        android:contentDescription="@string/nav_budgets_description" />
+    <item
+        android:id="@+id/menu_settings"
+        android:title="@string/nav_settings"
+        android:icon="@drawable/settings_24dp"
+        android:contentDescription="@string/nav_settings_description" />
+
+</menu>
