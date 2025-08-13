@@ -2,109 +2,205 @@ package com.example.se07101campusexpenses.database;
 
 import java.util.Date;
 
+/**
+ * 👤 USER MODEL
+ * 
+ * Model class đại diện cho một user trong hệ thống. Chứa tất cả thông tin liên quan đến user
+ * bao gồm thông tin cơ bản, profile, học tập, preferences, security và statistics.
+ * 
+ * Cấu trúc dữ liệu:
+ * 
+ * 🔐 Basic Information (Thông tin cơ bản):
+ * - id: Unique identifier của user
+ * - username: Tên đăng nhập (unique)
+ * - email: Email address (unique)
+ * - password: Mật khẩu đã được hash
+ * - phone: Số điện thoại
+ * - role: Vai trò (0 = Student, 1 = Admin)
+ * 
+ * 👤 Profile Information (Thông tin cá nhân):
+ * - firstName, lastName, fullName: Tên đầy đủ
+ * - avatarPath: Đường dẫn đến avatar
+ * - dateOfBirth: Ngày sinh
+ * - gender: Giới tính
+ * 
+ * 🎓 Student Information (Thông tin sinh viên):
+ * - studentId: Mã sinh viên
+ * - university: Trường đại học
+ * - major: Ngành học
+ * - yearOfStudy: Năm học
+ * - campus: Campus
+ * 
+ * ⚙️ Preferences (Tùy chọn):
+ * - currency: Đơn vị tiền tệ
+ * - language: Ngôn ngữ
+ * - timezone: Múi giờ
+ * - notificationsEnabled: Bật/tắt thông báo
+ * - budgetAlertsEnabled: Bật/tắt cảnh báo budget
+ * 
+ * 🔒 Security (Bảo mật):
+ * - lastLoginIP: IP lần đăng nhập cuối
+ * - lastLoginAt: Thời gian đăng nhập cuối
+ * - isEmailVerified: Email đã xác thực chưa
+ * - isPhoneVerified: Phone đã xác thực chưa
+ * - twoFactorEnabled: Bật 2FA chưa
+ * - resetToken: Token reset password
+ * - resetTokenExpiry: Thời hạn token
+ * 
+ * 📊 Statistics (Thống kê):
+ * - totalExpenses: Tổng chi tiêu
+ * - monthlyExpenses: Chi tiêu tháng hiện tại
+ * - expenseCount: Số lượng giao dịch
+ * - totalBudgets: Tổng budget
+ * - budgetCount: Số lượng budget
+ * - lastActivityDate: Ngày hoạt động cuối
+ * 
+ * ⏰ Timestamps (Thời gian):
+ * - createdAt: Ngày tạo tài khoản
+ * - updatedAt: Ngày cập nhật cuối
+ * 
+ * Database mapping:
+ * - Tương ứng với bảng 'users' trong SQLite database
+ * - Sử dụng ContentValues để insert/update
+ * - Sử dụng Cursor để read từ database
+ */
 public class UserModel {
-    // Basic fields
-    private int id;
-    private String username;
-    private String email;
-    private String password; // Hashed password
-    private String phone;
-    private int role; // 0 = Student, 1 = Admin
+    // 🔐 Basic fields - Thông tin cơ bản
+    private int id;                  // Unique identifier
+    private String username;         // Tên đăng nhập (unique)
+    private String email;            // Email address (unique)
+    private String password;         // Mật khẩu đã được hash với SHA-256
+    private String phone;            // Số điện thoại
+    private int role;                // Vai trò: 0 = Student, 1 = Admin
     
-    // Profile information
-    private String firstName;
-    private String lastName;
-    private String fullName;
-    private String avatarPath;
-    private Date dateOfBirth;
-    private String gender;
+    // 👤 Profile information - Thông tin cá nhân
+    private String firstName;        // Tên
+    private String lastName;         // Họ
+    private String fullName;         // Họ và tên đầy đủ
+    private String avatarPath;       // Đường dẫn đến avatar image
+    private Date dateOfBirth;        // Ngày sinh
+    private String gender;           // Giới tính (Male/Female/Other)
     
-    // Student specific fields
-    private String studentId;
-    private String university;
-    private String major;
-    private int yearOfStudy;
-    private String campus;
+    // 🎓 Student specific fields - Thông tin sinh viên
+    private String studentId;        // Mã sinh viên
+    private String university;       // Tên trường đại học
+    private String major;            // Ngành học
+    private int yearOfStudy;         // Năm học (1, 2, 3, 4)
+    private String campus;           // Campus/Chi nhánh
     
-    // Preferences
-    private String currency;
-    private String language;
-    private String timezone;
-    private boolean notificationsEnabled;
-    private boolean budgetAlertsEnabled;
-    private boolean emailNotifications;
-    private boolean pushNotifications;
+    // ⚙️ Preferences - Tùy chọn cá nhân
+    private String currency;         // Đơn vị tiền tệ (VND, USD, EUR...)
+    private String language;         // Ngôn ngữ (vi, en...)
+    private String timezone;         // Múi giờ (UTC, GMT+7...)
+    private boolean notificationsEnabled;    // Bật/tắt thông báo chung
+    private boolean budgetAlertsEnabled;     // Bật/tắt cảnh báo budget
+    private boolean emailNotifications;      // Bật/tắt thông báo email
+    private boolean pushNotifications;       // Bật/tắt push notification
     
-    // Security
-    private String lastLoginIP;
-    private Date lastLoginAt;
-    private boolean isEmailVerified;
-    private boolean isPhoneVerified;
-    private boolean twoFactorEnabled;
-    private String resetToken;
-    private Date resetTokenExpiry;
+    // 🔒 Security - Bảo mật
+    private String lastLoginIP;      // IP address lần đăng nhập cuối
+    private Date lastLoginAt;        // Thời gian đăng nhập cuối
+    private boolean isEmailVerified; // Email đã được xác thực chưa
+    private boolean isPhoneVerified; // Số điện thoại đã được xác thực chưa
+    private boolean twoFactorEnabled; // Bật two-factor authentication chưa
+    private String resetToken;       // Token để reset password
+    private Date resetTokenExpiry;   // Thời hạn của reset token
     
-    // Account status
-    private boolean isActive;
-    private boolean isBlocked;
-    private String blockReason;
-    private Date blockedUntil;
+    // 🔐 Account status - Trạng thái tài khoản
+    private boolean isActive;        // Tài khoản có đang hoạt động không
+    private boolean isBlocked;       // Tài khoản có bị khóa không
+    private String blockReason;      // Lý do khóa tài khoản
+    private Date blockedUntil;       // Thời gian khóa đến khi nào
     
-    // Statistics
-    private double totalExpenses;
-    private double monthlyExpenses;
-    private int expenseCount;
-    private double totalBudgets;
-    private int budgetCount;
-    private Date lastActivityDate;
+    // 📊 Statistics - Thống kê
+    private double totalExpenses;    // Tổng chi tiêu từ khi tạo tài khoản
+    private double monthlyExpenses;  // Chi tiêu trong tháng hiện tại
+    private int expenseCount;        // Số lượng giao dịch đã thực hiện
+    private double totalBudgets;     // Tổng budget đã tạo
+    private int budgetCount;         // Số lượng budget đã tạo
+    private Date lastActivityDate;   // Ngày hoạt động cuối cùng
     
-    // Timestamps
-    private Date createdAt;
-    private Date updatedAt;
+    // ⏰ Timestamps - Thời gian
+    private Date createdAt;          // Ngày tạo tài khoản
+    private Date updatedAt;          // Ngày cập nhật thông tin cuối
     
-    // Constructors
+    /**
+     * 🚀 Default constructor - Khởi tạo với giá trị mặc định
+     * 
+     * Thiết lập các giá trị mặc định cho:
+     * - Timestamps: Ngày hiện tại
+     * - Role: Student (0)
+     * - Account status: Active
+     * - Notifications: Enabled
+     * - Currency: USD
+     * - Language: English
+     * - Security: Disabled
+     * - Statistics: 0
+     */
     public UserModel() {
-        this.createdAt = new Date();
-        this.updatedAt = new Date();
-        this.role = 0; // Default to student
-        this.isActive = true;
-        this.isBlocked = false;
-        this.notificationsEnabled = true;
-        this.budgetAlertsEnabled = true;
-        this.emailNotifications = true;
-        this.pushNotifications = true;
-        this.currency = "USD";
-        this.language = "en";
-        this.timezone = "UTC";
-        this.isEmailVerified = false;
-        this.isPhoneVerified = false;
-        this.twoFactorEnabled = false;
-        this.yearOfStudy = 1;
-        this.totalExpenses = 0.0;
-        this.monthlyExpenses = 0.0;
-        this.expenseCount = 0;
-        this.totalBudgets = 0.0;
-        this.budgetCount = 0;
+        this.createdAt = new Date();                     // Ngày tạo = hiện tại
+        this.updatedAt = new Date();                     // Ngày cập nhật = hiện tại
+        this.role = 0;                                   // Mặc định là Student
+        this.isActive = true;                            // Tài khoản hoạt động
+        this.isBlocked = false;                          // Không bị khóa
+        this.notificationsEnabled = true;                // Bật thông báo
+        this.budgetAlertsEnabled = true;                 // Bật cảnh báo budget
+        this.emailNotifications = true;                  // Bật thông báo email
+        this.pushNotifications = true;                   // Bật push notification
+        this.currency = "USD";                           // Đơn vị tiền tệ mặc định
+        this.language = "en";                            // Ngôn ngữ mặc định
+        this.timezone = "UTC";                           // Múi giờ mặc định
+        this.isEmailVerified = false;                    // Email chưa xác thực
+        this.isPhoneVerified = false;                    // Phone chưa xác thực
+        this.twoFactorEnabled = false;                   // Chưa bật 2FA
+        this.yearOfStudy = 1;                            // Năm học đầu tiên
+        this.totalExpenses = 0.0;                        // Chưa có chi tiêu
+        this.monthlyExpenses = 0.0;                      // Chưa có chi tiêu tháng
+        this.expenseCount = 0;                           // Chưa có giao dịch
+        this.totalBudgets = 0.0;                         // Chưa có budget
+        this.budgetCount = 0;                            // Chưa có budget
     }
     
+    /**
+     * 🔐 Constructor với thông tin cơ bản
+     * 
+     * @param id Unique identifier
+     * @param username Tên đăng nhập
+     * @param email Email address
+     * @param password Mật khẩu đã hash
+     */
     public UserModel(int id, String username, String email, String password) {
-        this();
+        this();                     // Gọi default constructor để set default values
         this.id = id;
         this.username = username;
         this.email = email;
         this.password = password;
     }
     
+    /**
+     * 👤 Constructor với thông tin đầy đủ
+     * 
+     * @param username Tên đăng nhập
+     * @param email Email address
+     * @param password Mật khẩu đã hash
+     * @param firstName Tên
+     * @param lastName Họ
+     * @param phone Số điện thoại
+     */
     public UserModel(String username, String email, String password, String firstName, 
                     String lastName, String phone) {
-        this();
+        this();                     // Gọi default constructor để set default values
         this.username = username;
         this.email = email;
         this.password = password;
         this.firstName = firstName;
         this.lastName = lastName;
         this.phone = phone;
-        updateFullName();
+        
+        // Tự động tạo fullName từ firstName và lastName
+        if (firstName != null && lastName != null) {
+            this.fullName = (firstName.trim() + " " + lastName.trim()).trim();
+        }
     }
     
     // Getters and Setters

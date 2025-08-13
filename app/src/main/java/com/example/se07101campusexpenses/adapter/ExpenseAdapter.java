@@ -87,7 +87,7 @@ public class ExpenseAdapter extends RecyclerView.Adapter<ExpenseAdapter.ExpenseV
         private ImageView ivCategory, ivMore;
         private TextView tvTitle, tvDescription, tvCategory, tvDate, tvTime, tvAmount;
         private TextView tvPaymentMethod, tvLocation, tvVendor;
-        private View indicatorEssential, indicatorRecurring;
+        private View indicatorEssential; // indicatorRecurring removed
         private Context context;
         private SimpleDateFormat dateFormat;
         private SimpleDateFormat timeFormat;
@@ -118,7 +118,7 @@ public class ExpenseAdapter extends RecyclerView.Adapter<ExpenseAdapter.ExpenseV
             tvLocation = itemView.findViewById(R.id.tvLocation);
             tvVendor = itemView.findViewById(R.id.tvVendor);
             indicatorEssential = itemView.findViewById(R.id.indicatorEssential);
-            indicatorRecurring = itemView.findViewById(R.id.indicatorRecurring);
+            // indicatorRecurring = itemView.findViewById(R.id.indicatorRecurring); // Removed
 
             // Set click listeners
             itemView.setOnClickListener(v -> {
@@ -140,6 +140,13 @@ public class ExpenseAdapter extends RecyclerView.Adapter<ExpenseAdapter.ExpenseV
 
         public void bind(ExpenseModel expense) {
             if (expense == null) return;
+            
+            // Set background based on expense type (priority: essential > recurring)
+            if (expense.isEssential()) {
+                itemView.setBackgroundResource(R.drawable.bg_essential_expense_card);
+            } else {
+                itemView.setBackgroundResource(0); // Reset to default background
+            }
             
             // Set title and description with null safety
             tvTitle.setText(expense.getTitle() != null ? expense.getTitle() : "Untitled Expense");
@@ -208,9 +215,7 @@ public class ExpenseAdapter extends RecyclerView.Adapter<ExpenseAdapter.ExpenseV
             if (indicatorEssential != null) {
             indicatorEssential.setVisibility(expense.isEssential() ? View.VISIBLE : View.GONE);
             }
-            if (indicatorRecurring != null) {
-            indicatorRecurring.setVisibility(expense.isRecurring() ? View.VISIBLE : View.GONE);
-            }
+            // Recurring indicator removed
         }
 
         private void showPopupMenu(View view) {

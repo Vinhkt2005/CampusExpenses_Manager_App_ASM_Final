@@ -54,6 +54,8 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -65,7 +67,6 @@ public class ReportsActivity extends AppCompatActivity {
     // UI Components
     private TextView tvTotalExpenses;
     private TextView tvTransactionCount;
-    private ChipGroup chipGroupPeriod;
     private FrameLayout chartContainer;
     private LinearLayout noDataPlaceholder;
 
@@ -109,7 +110,6 @@ public class ReportsActivity extends AppCompatActivity {
         tvTotalExpenses = findViewById(R.id.tvTotalExpenses);
         tvTransactionCount = findViewById(R.id.tvTransactionCount);
         
-        chipGroupPeriod = findViewById(R.id.chipGroupPeriod);
         chartContainer = findViewById(R.id.chartContainer);
         noDataPlaceholder = findViewById(R.id.noDataPlaceholder);
 
@@ -169,15 +169,6 @@ public class ReportsActivity extends AppCompatActivity {
         if (btnToggleChart != null) {
             btnToggleChart.setOnClickListener(v -> toggleChart());
         }
-        
-        // Period selection chips
-        if (chipGroupPeriod != null) {
-            chipGroupPeriod.setOnCheckedStateChangeListener((group, checkedIds) -> {
-                if (!checkedIds.isEmpty()) {
-                    loadReports(); // Reload data when period changes
-                }
-            });
-        }
     }
     
     private void setupRecyclerView() {
@@ -222,31 +213,25 @@ public class ReportsActivity extends AppCompatActivity {
         }
         
         try {
-            // ✅ Load total expenses for current user only
-            double totalExpenses;
-            int transactionCount = 0;
+            // Get current month date range
+            Date startDate = getMonthStartDate();
+            Date endDate = getMonthEndDate();
             
-            try {
-                totalExpenses = expenseRepository.getTotalExpensesByUserId(userId);
-                List<ExpenseModel> userExpenses = expenseRepository.getExpensesByUserId(userId);
-                transactionCount = userExpenses.size();
-                
-                Log.d(TAG, "User " + userId + " - Total: " + totalExpenses + ", Count: " + transactionCount);
-            } catch (Exception e) {
-                Log.e(TAG, "Error getting user expenses", e);
-                // Fallback: calculate from user expenses
-                List<ExpenseModel> expenses = expenseRepository.getExpensesByUserId(userId);
-                totalExpenses = expenses.stream()
-                    .mapToDouble(expense -> expense.getAmount())
-                    .sum();
-                transactionCount = expenses.size();
-            }
+            // Load expenses for current month
+            List<ExpenseModel> monthlyExpenses = expenseRepository.getExpensesByDateRange(userId, startDate, endDate);
+            double totalExpenses = monthlyExpenses.stream()
+                .mapToDouble(expense -> expense.getAmount())
+                .sum();
+            int transactionCount = monthlyExpenses.size();
             
+            Log.d(TAG, "User " + userId + " - Monthly Total: " + totalExpenses + 
+                  ", Count: " + transactionCount + " for period: " + startDate + " to " + endDate);
+            
+            // Update UI
             if (tvTotalExpenses != null) {
                 tvTotalExpenses.setText(formatCompactAmount(totalExpenses));
             }
 
-            // Set transaction count
             if (tvTransactionCount != null) {
                 tvTransactionCount.setText(String.valueOf(transactionCount));
             }
@@ -254,8 +239,8 @@ public class ReportsActivity extends AppCompatActivity {
             Log.d(TAG, "Reports loaded successfully - Total: " + 
                   CurrencyFormatter.formatAmount(this, totalExpenses));
             
-            // Load category breakdown
-            loadCategoryBreakdown();
+            // Load category breakdown for the same period
+            loadCategoryBreakdown(startDate, endDate);
             
             // Update charts
             updateCharts();
@@ -266,13 +251,13 @@ public class ReportsActivity extends AppCompatActivity {
         }
     }
     
-    private void loadCategoryBreakdown() {
+    private void loadCategoryBreakdown(Date startDate, Date endDate) {
         try {
-            // ✅ Get expenses for current user only
-            List<ExpenseModel> expenses = expenseRepository.getExpensesByUserId(userId);
+            List<ExpenseModel> expenses = expenseRepository.getExpensesByDateRange(userId, startDate, endDate);
             Map<String, Double> categoryTotals = new HashMap<>();
             
-            Log.d(TAG, "Loading category breakdown for user " + userId + " with " + expenses.size() + " expenses");
+            Log.d(TAG, "Loading category breakdown for user " + userId + " with " + expenses.size() + 
+                  " expenses for period: " + startDate + " to " + endDate);
             
             // Calculate totals by category
             for (ExpenseModel expense : expenses) {
@@ -303,7 +288,8 @@ public class ReportsActivity extends AppCompatActivity {
                 categoryBreakdowns.add(new CategoryBreakdown(
                     entry.getKey(), 
                     entry.getValue(), 
-                    percentage
+                    percentage,
+                    0 // Default color
                 ));
             }
             
@@ -323,65 +309,13 @@ public class ReportsActivity extends AppCompatActivity {
 
     
     private void exportToPDF() {
-        try {
-            // Create a simple text report
-            StringBuilder report = new StringBuilder();
-            report.append("EXPENSE REPORT\n\n");
-            report.append("Total Expenses: ").append(tvTotalExpenses.getText()).append("\n");
-            report.append("Transactions: ").append(tvTransactionCount.getText()).append("\n\n");
-            
-            report.append("CATEGORY BREAKDOWN:\n");
-            for (CategoryBreakdown breakdown : categoryBreakdowns) {
-                report.append(String.format("%s: %s (%.1f%%)\n", 
-                    breakdown.getCategoryName(),
-                    CurrencyFormatter.formatAmount(this, breakdown.getAmount()),
-                    breakdown.getPercentage()));
-            }
-            
-            // For now, just share as text (you can implement actual PDF generation later)
-            Intent shareIntent = new Intent(Intent.ACTION_SEND);
-            shareIntent.setType("text/plain");
-            shareIntent.putExtra(Intent.EXTRA_TEXT, report.toString());
-            shareIntent.putExtra(Intent.EXTRA_SUBJECT, "Expense Report");
-            
-            startActivity(Intent.createChooser(shareIntent, "Export Report"));
-            
-        } catch (Exception e) {
-            Log.e(TAG, "Error exporting to PDF", e);
-            showError("Failed to export report");
-        }
+        // Show "Coming Soon" message
+        Toast.makeText(this, "🔧 Export PDF - Coming Soon!", Toast.LENGTH_LONG).show();
     }
     
     private void shareReport() {
-        try {
-            StringBuilder report = new StringBuilder();
-            report.append("📊 My Expense Report\n\n");
-            report.append("💰 Total Expenses: ").append(tvTotalExpenses.getText()).append("\n");
-            report.append("🔢 Transactions: ").append(tvTransactionCount.getText()).append("\n\n");
-            
-            if (!categoryBreakdowns.isEmpty()) {
-                report.append("📈 Top Categories:\n");
-                for (int i = 0; i < Math.min(3, categoryBreakdowns.size()); i++) {
-                    CategoryBreakdown breakdown = categoryBreakdowns.get(i);
-                    report.append(String.format("• %s: %s\n", 
-                        breakdown.getCategoryName(),
-                        CurrencyFormatter.formatAmount(this, breakdown.getAmount())));
-                }
-            }
-            
-            report.append("\n📱 Generated by Campus Expenses App");
-            
-            Intent shareIntent = new Intent(Intent.ACTION_SEND);
-            shareIntent.setType("text/plain");
-            shareIntent.putExtra(Intent.EXTRA_TEXT, report.toString());
-            shareIntent.putExtra(Intent.EXTRA_SUBJECT, "My Expense Report");
-            
-            startActivity(Intent.createChooser(shareIntent, "Share Report"));
-            
-        } catch (Exception e) {
-            Log.e(TAG, "Error sharing report", e);
-            showError("Failed to share report");
-        }
+        // Show "Coming Soon" message
+        Toast.makeText(this, "🔧 Share Report - Coming Soon!", Toast.LENGTH_LONG).show();
     }
     
     private void showError(String message) {
@@ -510,6 +444,22 @@ public class ReportsActivity extends AppCompatActivity {
             updatePieChart();
         } else {
             updateBarChart();
+        }
+        
+        // Update chart title based on selected period
+        updateChartTitle();
+    }
+    
+    /**
+     * Update chart title - Fixed title for current month
+     */
+    private void updateChartTitle() {
+        // Set fixed title for current month
+        String title = "This Month - Expenses by Category";
+        
+        // Update toolbar title if needed
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setTitle(title);
         }
     }
     
@@ -701,6 +651,34 @@ public class ReportsActivity extends AppCompatActivity {
         }
     }
     
+    /**
+     * Get month start date
+     */
+    private Date getMonthStartDate() {
+        Calendar calendar = Calendar.getInstance();
+        calendar.set(Calendar.DAY_OF_MONTH, 1);
+        calendar.set(Calendar.HOUR_OF_DAY, 0);
+        calendar.set(Calendar.MINUTE, 0);
+        calendar.set(Calendar.SECOND, 0);
+        calendar.set(Calendar.MILLISECOND, 0);
+        return calendar.getTime();
+    }
+    
+    /**
+     * Get month end date
+     */
+    private Date getMonthEndDate() {
+        Calendar calendar = Calendar.getInstance();
+        calendar.add(Calendar.MONTH, 1);
+        calendar.set(Calendar.DAY_OF_MONTH, 1);
+        calendar.add(Calendar.DAY_OF_MONTH, -1);
+        calendar.set(Calendar.HOUR_OF_DAY, 23);
+        calendar.set(Calendar.MINUTE, 59);
+        calendar.set(Calendar.SECOND, 59);
+        calendar.set(Calendar.MILLISECOND, 999);
+        return calendar.getTime();
+    }
+
     @Override
     protected void onDestroy() {
         super.onDestroy();

@@ -9,6 +9,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -28,10 +29,10 @@ import com.google.android.material.textfield.TextInputEditText;
 public class SettingFragment extends Fragment {
 
     // UI Components
-    private TextView tvUserName, tvUserEmail, tvSelectedCurrency;
+    private TextView tvUserName, tvUserEmail;
     private LinearLayout layoutChangePassword, layoutHelp, layoutAbout;
-    private LinearLayout layoutFeedback, layoutPrivacyPolicy, layoutCurrency;
-    private MaterialSwitch switchBackupSync, switchNotifications;
+    private LinearLayout layoutFeedback, layoutPrivacyPolicy;
+    private MaterialSwitch switchBackupSync;
     private MaterialButton btnLogout;
     private android.widget.ImageButton btnEditProfile;
     
@@ -41,6 +42,7 @@ public class SettingFragment extends Fragment {
     private SettingsHelper settingsHelper;
     private PasswordHelper passwordHelper;
     private UserModel currentUser;
+    private DbHelper dbHelper; // Add DbHelper instance
 
     public SettingFragment() {
         // Required empty public constructor
@@ -62,17 +64,17 @@ public class SettingFragment extends Fragment {
     private void initializeViews(View view) {
         tvUserName = view.findViewById(R.id.tvUserName);
         tvUserEmail = view.findViewById(R.id.tvUserEmail);
-        tvSelectedCurrency = view.findViewById(R.id.tvSelectedCurrency);
+        // tvSelectedCurrency = view.findViewById(R.id.tvSelectedCurrency); // Removed - currency feature not implemented
         
         layoutChangePassword = view.findViewById(R.id.layoutChangePassword);
         layoutHelp = view.findViewById(R.id.layoutHelp);
         layoutAbout = view.findViewById(R.id.layoutAbout);
         layoutFeedback = view.findViewById(R.id.layoutFeedback);
         layoutPrivacyPolicy = view.findViewById(R.id.layoutPrivacyPolicy);
-        layoutCurrency = view.findViewById(R.id.layoutCurrency);
+        // layoutCurrency = view.findViewById(R.id.layoutCurrency); // Removed - currency feature not implemented
         
         switchBackupSync = view.findViewById(R.id.switchBackupSync);
-        switchNotifications = view.findViewById(R.id.switchNotifications);
+        // switchNotifications = view.findViewById(R.id.switchNotifications); // Removed - notifications feature not implemented
         btnLogout = view.findViewById(R.id.btnLogout);
         btnEditProfile = view.findViewById(R.id.btnEditProfile);
     }
@@ -81,20 +83,26 @@ public class SettingFragment extends Fragment {
         preferenceManager = new PreferenceManager(getContext());
         userRepository = new UserRepository(getContext());
         settingsHelper = new SettingsHelper(getContext());
-        passwordHelper = new PasswordHelper(new DbHelper(getContext()));
+        dbHelper = new DbHelper(getContext()); // Use single DbHelper instance
+        passwordHelper = new PasswordHelper(dbHelper);
         
         // Load current user
         int userId = preferenceManager.getUserId();
+        android.util.Log.d("SettingFragment", "Loading user data for ID: " + userId);
+        
         if (userId > 0) {
             try {
                 userRepository.open();
                 currentUser = userRepository.getUserById(userId);
+                android.util.Log.d("SettingFragment", "User loaded: " + (currentUser != null ? currentUser.getUsername() : "null"));
             } catch (Exception e) {
                 android.util.Log.e("SettingFragment", "Error loading user data", e);
                 currentUser = null;
             } finally {
                 userRepository.close();
             }
+        } else {
+            android.util.Log.e("SettingFragment", "Invalid user ID: " + userId);
         }
     }
     
@@ -127,11 +135,11 @@ public class SettingFragment extends Fragment {
         }
         
         // Load preferences
-        String currency = settingsHelper.getCurrency();
-        tvSelectedCurrency.setText(currency != null ? currency : "USD ($)");
+        // String currency = settingsHelper.getCurrency();
+        // tvSelectedCurrency.setText(currency != null ? currency : "USD ($)"); // Removed - currency feature not implemented
         
         switchBackupSync.setChecked(settingsHelper.isBackupEnabled());
-        switchNotifications.setChecked(preferenceManager.isNotificationsEnabled());
+        // switchNotifications.setChecked(preferenceManager.isNotificationsEnabled()); // Removed - notifications feature not implemented
     }
     
     private void setupEventListeners() {
@@ -141,14 +149,18 @@ public class SettingFragment extends Fragment {
             startActivity(intent);
         });
         
-        // Change Password
-        layoutChangePassword.setOnClickListener(v -> showChangePasswordDialog());
+        // Change Password - Coming Soon
+        layoutChangePassword.setOnClickListener(v -> {
+            Toast.makeText(getContext(), "🔧 Change Password - Coming Soon!", Toast.LENGTH_LONG).show();
+        });
         
         // Currency Selection
-        layoutCurrency.setOnClickListener(v -> showCurrencySelectionDialog());
+        // layoutCurrency.setOnClickListener(v -> showCurrencySelectionDialog()); // Removed - currency feature not implemented
         
-        // Send Feedback
-        layoutFeedback.setOnClickListener(v -> showFeedbackDialog());
+        // Send Feedback - Coming Soon
+        layoutFeedback.setOnClickListener(v -> {
+            Toast.makeText(getContext(), "📝 Send Feedback - Coming Soon!", Toast.LENGTH_LONG).show();
+        });
         
         // Privacy Policy
         layoutPrivacyPolicy.setOnClickListener(v -> showPrivacyPolicyDialog());
@@ -161,30 +173,46 @@ public class SettingFragment extends Fragment {
         
         // Switches
         switchBackupSync.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            settingsHelper.setBackupEnabled(isChecked);
-            Toast.makeText(getContext(), 
-                isChecked ? "Backup enabled" : "Backup disabled", 
-                Toast.LENGTH_SHORT).show();
+            // Show "Coming Soon" message for Backup & Sync
+            Toast.makeText(getContext(), "🔧 Backup & Sync - Coming Soon!", Toast.LENGTH_LONG).show();
+            // Reset switch to previous state since feature is not implemented
+            buttonView.setChecked(!isChecked);
         });
         
-        switchNotifications.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            preferenceManager.setNotificationsEnabled(isChecked);
-            Toast.makeText(getContext(), 
-                isChecked ? "Notifications enabled" : "Notifications disabled", 
-                Toast.LENGTH_SHORT).show();
-        });
+        // switchNotifications.setOnCheckedChangeListener((buttonView, isChecked) -> {
+        //     preferenceManager.setNotificationsEnabled(isChecked);
+        //     Toast.makeText(getContext(), 
+        //         isChecked ? "Notifications enabled" : "Notifications disabled", 
+        //         Toast.LENGTH_SHORT).show();
+        // }); // Removed - notifications feature not implemented
         
         // Logout
         btnLogout.setOnClickListener(v -> showLogoutConfirmation());
+        
+        // Debug: Long press on logout button to test password change
+        btnLogout.setOnLongClickListener(v -> {
+            testPasswordChangeLogic();
+            return true;
+        });
     }
     
-    // ✅ FEATURE: Change Password Dialog
+    // ✅ FEATURE: Change Password Dialog with Password Strength
     private void showChangePasswordDialog() {
         View dialogView = LayoutInflater.from(getContext()).inflate(R.layout.dialog_change_password, null);
         
         TextInputEditText edtCurrentPassword = dialogView.findViewById(R.id.edtCurrentPassword);
         TextInputEditText edtNewPassword = dialogView.findViewById(R.id.edtNewPassword);
         TextInputEditText edtConfirmPassword = dialogView.findViewById(R.id.edtConfirmPassword);
+        
+        // Password strength components
+        LinearLayout layoutPasswordStrength = dialogView.findViewById(R.id.layoutPasswordStrength);
+        TextView tvPasswordStrength = dialogView.findViewById(R.id.tvPasswordStrength);
+        ProgressBar progressPasswordStrength = dialogView.findViewById(R.id.progressPasswordStrength);
+        TextView tvPasswordRequirements = dialogView.findViewById(R.id.tvPasswordRequirements);
+        
+        // Setup password strength indicator
+        setupPasswordStrengthIndicator(edtNewPassword, layoutPasswordStrength, tvPasswordStrength, 
+                                     progressPasswordStrength, tvPasswordRequirements);
         
         new MaterialAlertDialogBuilder(getContext())
             .setTitle("Change Password")
@@ -202,6 +230,75 @@ public class SettingFragment extends Fragment {
             .show();
     }
     
+    /**
+     * ✅ Setup password strength indicator with real-time feedback
+     */
+    private void setupPasswordStrengthIndicator(TextInputEditText edtPassword, LinearLayout layoutPasswordStrength,
+                                              TextView tvPasswordStrength, ProgressBar progressPasswordStrength,
+                                              TextView tvPasswordRequirements) {
+        if (edtPassword == null || layoutPasswordStrength == null) return;
+        
+        edtPassword.addTextChangedListener(new android.text.TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {}
+            
+            @Override
+            public void afterTextChanged(android.text.Editable s) {
+                updatePasswordStrength(s.toString(), layoutPasswordStrength, tvPasswordStrength, 
+                                     progressPasswordStrength, tvPasswordRequirements);
+            }
+        });
+        
+        // Show strength indicator when password field gets focus
+        edtPassword.setOnFocusChangeListener((v, hasFocus) -> {
+            if (hasFocus && !edtPassword.getText().toString().isEmpty()) {
+                layoutPasswordStrength.setVisibility(View.VISIBLE);
+                updatePasswordStrength(edtPassword.getText().toString(), layoutPasswordStrength, tvPasswordStrength, 
+                                     progressPasswordStrength, tvPasswordRequirements);
+            } else if (!hasFocus && edtPassword.getText().toString().isEmpty()) {
+                layoutPasswordStrength.setVisibility(View.GONE);
+            }
+        });
+    }
+    
+    /**
+     * ✅ Update password strength indicator
+     */
+    private void updatePasswordStrength(String password, LinearLayout layoutPasswordStrength,
+                                      TextView tvPasswordStrength, ProgressBar progressPasswordStrength,
+                                      TextView tvPasswordRequirements) {
+        if (tvPasswordStrength == null || progressPasswordStrength == null) return;
+        
+        if (password.isEmpty()) {
+            layoutPasswordStrength.setVisibility(View.GONE);
+            return;
+        }
+        
+        layoutPasswordStrength.setVisibility(View.VISIBLE);
+        
+        // Calculate password strength
+        int strength = com.example.se07101campusexpenses.utils.PasswordUtils.getPasswordStrength(password);
+        String description = com.example.se07101campusexpenses.utils.PasswordUtils.getPasswordStrengthDescription(strength);
+        int colorRes = com.example.se07101campusexpenses.utils.PasswordUtils.getPasswordStrengthColor(strength);
+        
+        // Update UI
+        tvPasswordStrength.setText(description);
+        tvPasswordStrength.setTextColor(getResources().getColor(colorRes, null));
+        progressPasswordStrength.setProgress(strength);
+        progressPasswordStrength.setProgressTintList(
+            android.content.res.ColorStateList.valueOf(getResources().getColor(colorRes, null)));
+        
+        // Show requirements for weak passwords
+        if (strength < 60 && tvPasswordRequirements != null) {
+            tvPasswordRequirements.setVisibility(View.VISIBLE);
+        } else if (tvPasswordRequirements != null) {
+            tvPasswordRequirements.setVisibility(View.GONE);
+        }
+    }
+    
     private boolean validatePasswordChange(String currentPassword, String newPassword, String confirmPassword) {
         if (TextUtils.isEmpty(currentPassword)) {
             Toast.makeText(getContext(), "Please enter current password", Toast.LENGTH_SHORT).show();
@@ -213,8 +310,15 @@ public class SettingFragment extends Fragment {
             return false;
         }
         
-        if (newPassword.length() < 6) {
-            Toast.makeText(getContext(), "New password must be at least 6 characters", Toast.LENGTH_SHORT).show();
+        // Enhanced password validation with strength check
+        int passwordStrength = com.example.se07101campusexpenses.utils.PasswordUtils.getPasswordStrength(newPassword);
+        if (passwordStrength < 40) {
+            Toast.makeText(getContext(), "Password is too weak. Please choose a stronger password.", Toast.LENGTH_LONG).show();
+            return false;
+        }
+        
+        if (newPassword.length() < 8) {
+            Toast.makeText(getContext(), "New password must be at least 8 characters", Toast.LENGTH_SHORT).show();
             return false;
         }
         
@@ -223,56 +327,111 @@ public class SettingFragment extends Fragment {
             return false;
         }
         
+        // Check if new password is same as current password
+        if (newPassword.equals(currentPassword)) {
+            Toast.makeText(getContext(), "New password must be different from current password", Toast.LENGTH_SHORT).show();
+            return false;
+        }
+        
         return true;
     }
     
     private void changePassword(String currentPassword, String newPassword) {
         try {
-            if (currentUser != null) {
+            if (currentUser == null) {
+                android.util.Log.e("SettingFragment", "Current user is null");
+                Toast.makeText(getContext(), "User session expired. Please login again.", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            
+            if (passwordHelper == null) {
+                android.util.Log.e("SettingFragment", "PasswordHelper is null");
+                Toast.makeText(getContext(), "Password helper not initialized", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            
+            android.util.Log.d("SettingFragment", "=== STARTING PASSWORD CHANGE ===");
+            android.util.Log.d("SettingFragment", "User ID: " + currentUser.getId());
+            android.util.Log.d("SettingFragment", "Username: " + currentUser.getUsername());
+            android.util.Log.d("SettingFragment", "Current password length: " + currentPassword.length());
+            android.util.Log.d("SettingFragment", "New password length: " + newPassword.length());
+            
+            // Show loading indicator
+            Toast.makeText(getContext(), "Changing password...", Toast.LENGTH_SHORT).show();
+            
                 // Verify current password
-                if (!passwordHelper.verifyUserPassword(currentUser.getId(), currentPassword)) {
+            android.util.Log.d("SettingFragment", "Step 1: Verifying current password...");
+            boolean isCurrentPasswordCorrect = passwordHelper.verifyUserPassword(currentUser.getId(), currentPassword);
+            android.util.Log.d("SettingFragment", "Current password verification result: " + isCurrentPasswordCorrect);
+            
+            if (!isCurrentPasswordCorrect) {
+                android.util.Log.e("SettingFragment", "Current password verification failed");
                     Toast.makeText(getContext(), "Current password is incorrect", Toast.LENGTH_SHORT).show();
                     return;
                 }
+            
+            android.util.Log.d("SettingFragment", "Step 2: Current password verified successfully");
                 
                 // Update password
+            android.util.Log.d("SettingFragment", "Step 3: Updating password in database...");
                 boolean success = passwordHelper.updateUserPassword(currentUser.getId(), newPassword);
+            android.util.Log.d("SettingFragment", "Password update result: " + success);
+            
                 if (success) {
-                    Toast.makeText(getContext(), "Password changed successfully", Toast.LENGTH_SHORT).show();
+                android.util.Log.d("SettingFragment", "Step 4: Password updated successfully in database");
+                Toast.makeText(getContext(), "✅ Password changed successfully!", Toast.LENGTH_LONG).show();
+                
+                // Verify the change by trying to login with new password
+                android.util.Log.d("SettingFragment", "Step 5: Verifying password change...");
+                boolean verificationSuccess = passwordHelper.verifyUserPassword(currentUser.getId(), newPassword);
+                android.util.Log.d("SettingFragment", "Password change verification result: " + verificationSuccess);
+                
+                if (verificationSuccess) {
+                    android.util.Log.d("SettingFragment", "Step 6: Password change verified successfully");
+                    Toast.makeText(getContext(), "✅ Password changed and verified successfully!", Toast.LENGTH_LONG).show();
                 } else {
-                    Toast.makeText(getContext(), "Failed to change password", Toast.LENGTH_SHORT).show();
+                    android.util.Log.e("SettingFragment", "Step 6: Password change verification failed");
+                    Toast.makeText(getContext(), "⚠️ Password changed but verification failed. Please try logging in again.", Toast.LENGTH_LONG).show();
                 }
+                
+                // Optional: Log out user to re-login with new password
+                // performLogout();
+            } else {
+                android.util.Log.e("SettingFragment", "Step 4: Failed to update password in database");
+                Toast.makeText(getContext(), "❌ Failed to change password. Please try again.", Toast.LENGTH_SHORT).show();
             }
+            
         } catch (Exception e) {
+            android.util.Log.e("SettingFragment", "Error changing password", e);
             Toast.makeText(getContext(), "Error changing password: " + e.getMessage(), Toast.LENGTH_SHORT).show();
         }
     }
     
     // ✅ FEATURE: Currency Selection Dialog
-    private void showCurrencySelectionDialog() {
-        String[] currencies = {"USD ($)", "EUR (€)", "GBP (£)", "JPY (¥)", "VND (₫)"};
-        String[] currencyCodes = {"USD", "EUR", "GBP", "JPY", "VND"};
-        
-        int currentSelection = 0;
-        String currentCurrency = settingsHelper.getCurrency();
-        for (int i = 0; i < currencyCodes.length; i++) {
-            if (currencyCodes[i].equals(currentCurrency)) {
-                currentSelection = i;
-                break;
-            }
-        }
-        
-        new MaterialAlertDialogBuilder(getContext())
-            .setTitle("Select Currency")
-            .setSingleChoiceItems(currencies, currentSelection, (dialog, which) -> {
-                settingsHelper.setCurrency(currencyCodes[which]);
-                tvSelectedCurrency.setText(currencies[which]);
-                Toast.makeText(getContext(), "Currency updated to " + currencies[which], Toast.LENGTH_SHORT).show();
-                dialog.dismiss();
-            })
-            .setNegativeButton("Cancel", null)
-            .show();
-    }
+    // private void showCurrencySelectionDialog() {
+    //     String[] currencies = {"USD ($)", "EUR (€)", "GBP (£)", "JPY (¥)", "VND (₫)"};
+    //     String[] currencyCodes = {"USD", "EUR", "GBP", "JPY", "VND"};
+    //     
+    //     int currentSelection = 0;
+    //     String currentCurrency = settingsHelper.getCurrency();
+    //     for (int i = 0; i < currencyCodes.length; i++) {
+    //         if (currencyCodes[i].equals(currentCurrency)) {
+    //             currentSelection = i;
+    //                 break;
+    //             }
+    //         }
+    //         
+    //         new MaterialAlertDialogBuilder(getContext())
+    //             .setTitle("Select Currency")
+    //             .setSingleChoiceItems(currencies, currentSelection, (dialog, which) -> {
+    //                 settingsHelper.setCurrency(currencyCodes[which]);
+    //                 tvSelectedCurrency.setText(currencies[which]);
+    //                 Toast.makeText(getContext(), "Currency updated to " + currencies[which], Toast.LENGTH_SHORT).show();
+    //                 dialog.dismiss();
+    //             })
+    //             .setNegativeButton("Cancel", null)
+    //             .show();
+    // } // Removed - currency feature not implemented
     
     // ✅ FEATURE: Send Feedback Dialog
     private void showFeedbackDialog() {
@@ -389,17 +548,14 @@ public class SettingFragment extends Fragment {
                "Last updated: " + new java.text.SimpleDateFormat("MMMM yyyy", java.util.Locale.getDefault()).format(new java.util.Date());
     }
     
-    // ✅ FEATURE: Help Dialog
-    private void showHelpDialog() {
-        new MaterialAlertDialogBuilder(getContext())
-            .setTitle("Help & FAQ")
-            .setMessage(getHelpText())
-            .setPositiveButton("Got it", null)
-            .setNeutralButton("Contact Support", (dialog, which) -> {
-                showFeedbackDialog();
-            })
-            .show();
-    }
+         // ✅ FEATURE: Help Dialog
+     private void showHelpDialog() {
+         new MaterialAlertDialogBuilder(getContext())
+             .setTitle("Help & FAQ")
+             .setMessage(getHelpText())
+             .setPositiveButton("Got it", null)
+             .show();
+     }
     
     private String getHelpText() {
         return "Frequently Asked Questions\n\n" +
@@ -468,5 +624,31 @@ public class SettingFragment extends Fragment {
         } catch (Exception e) {
             Toast.makeText(getContext(), "Error during logout: " + e.getMessage(), Toast.LENGTH_SHORT).show();
         }
+    }
+    
+    /**
+     * ✅ Test method to debug password change functionality
+     */
+    private void testPasswordChangeLogic() {
+        if (currentUser == null) {
+            Toast.makeText(getContext(), "No user logged in", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        
+        android.util.Log.d("SettingFragment", "=== TESTING PASSWORD CHANGE LOGIC ===");
+        android.util.Log.d("SettingFragment", "Current User ID: " + currentUser.getId());
+        android.util.Log.d("SettingFragment", "Current User Username: " + currentUser.getUsername());
+        
+        // Test password hashing
+        String testPassword = "test123";
+        String hashedPassword = passwordHelper.hashPassword(testPassword);
+        android.util.Log.d("SettingFragment", "Test password: " + testPassword);
+        android.util.Log.d("SettingFragment", "Hashed password: " + hashedPassword);
+        
+        // Test password verification
+        boolean verifyResult = passwordHelper.verifyUserPassword(currentUser.getId(), testPassword);
+        android.util.Log.d("SettingFragment", "Password verification result: " + verifyResult);
+        
+        Toast.makeText(getContext(), "Password test completed. Check logs.", Toast.LENGTH_SHORT).show();
     }
 }

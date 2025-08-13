@@ -1,28 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="200dp"
-    android:height="200dp"
-    android:viewportWidth="200"
-    android:viewportHeight="200"
-    android:tint="?attr/colorPrimary">
-    
-    <!-- Background Circle -->
-    <path
-        android:fillColor="@color/primary_light"
-        android:pathData="M100,100m-80,0a80,80 0,1 1,160 0a80,80 0,1 1,-160 0" />
-    
-    <!-- Icon -->
-    <path
-        android:fillColor="@color/primary"
-        android:pathData="M100,60L140,100L100,140L60,100Z" />
-    
-    <!-- Decorative elements -->
-    <path
-        android:fillColor="@color/primary"
-        android:pathData="M100,80m-8,0a8,8 0,1 1,16 0a8,8 0,1 1,-16 0" />
-    
-    <path
-        android:fillColor="@color/primary"
-        android:pathData="M100,120m-8,0a8,8 0,1 1,16 0a8,8 0,1 1,-16 0" />
-        
-</vector>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#E0E0E0"/>
+    <corners android:radius="8dp"/>
+    <size android:width="120dp" android:height="80dp"/>
+</shape>

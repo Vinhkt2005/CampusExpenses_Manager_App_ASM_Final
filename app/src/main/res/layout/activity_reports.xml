@@ -36,121 +36,6 @@
             android:orientation="vertical"
             android:padding="@dimen/spacing_md">
 
-            <!-- Time Period Selection -->
-            <com.google.android.material.card.MaterialCardView
-                style="@style/CardStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/spacing_lg">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="@dimen/spacing_lg">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/time_period"
-                        style="@style/TextTitle"
-                        android:layout_marginBottom="@dimen/spacing_md" />
-
-                    <!-- Period Chips -->
-                    <com.google.android.material.chip.ChipGroup
-                        android:id="@+id/chipGroupPeriod"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        app:singleSelection="true"
-                        app:chipSpacingHorizontal="@dimen/spacing_sm"
-                        android:layout_marginBottom="@dimen/spacing_md">
-
-                        <com.google.android.material.chip.Chip
-                            android:id="@+id/chipWeek"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="This Week"
-                            style="@style/Widget.Material3.Chip.Filter" />
-
-                        <com.google.android.material.chip.Chip
-                            android:id="@+id/chipMonth"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="This Month"
-                            android:checked="true"
-                            style="@style/Widget.Material3.Chip.Filter" />
-
-                        <com.google.android.material.chip.Chip
-                            android:id="@+id/chipYear"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="This Year"
-                            style="@style/Widget.Material3.Chip.Filter" />
-
-                        <com.google.android.material.chip.Chip
-                            android:id="@+id/chipCustom"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/custom"
-                            style="@style/Widget.Material3.Chip.Filter" />
-
-                    </com.google.android.material.chip.ChipGroup>
-
-                    <!-- Custom Date Range -->
-                    <LinearLayout
-                        android:id="@+id/layoutCustomDates"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:weightSum="2"
-                        android:visibility="gone">
-
-                        <com.google.android.material.textfield.TextInputLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:layout_marginEnd="@dimen/spacing_sm"
-                            android:hint="@string/from_date"
-                            style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
-
-                            <com.google.android.material.textfield.TextInputEditText
-                                android:id="@+id/edtFromDate"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:inputType="none"
-                                android:focusable="false"
-                                android:focusableInTouchMode="false"
-                                android:clickable="true"
-                                android:contentDescription="@string/from_date_selection" />
-
-                        </com.google.android.material.textfield.TextInputLayout>
-
-                        <com.google.android.material.textfield.TextInputLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:layout_marginStart="@dimen/spacing_sm"
-                            android:hint="@string/to_date"
-                            style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
-
-                            <com.google.android.material.textfield.TextInputEditText
-                                android:id="@+id/edtToDate"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:inputType="none"
-                                android:focusable="false"
-                                android:focusableInTouchMode="false"
-                                android:clickable="true"
-                                android:contentDescription="@string/to_date_selection" />
-
-                        </com.google.android.material.textfield.TextInputLayout>
-
-                    </LinearLayout>
-
-                </LinearLayout>
-
-            </com.google.android.material.card.MaterialCardView>
-
             <!-- Summary Statistics -->
             <LinearLayout
                 android:layout_width="match_parent"
@@ -220,7 +105,7 @@
                         <ImageView
                             android:layout_width="24dp"
                             android:layout_height="24dp"
-                            android:src="@drawable/receipt_24dp"
+                            android:src="@drawable/document_simple_24dp"
                             app:tint="@color/primary"
                             android:layout_marginBottom="@dimen/spacing_xs"
                             android:contentDescription="Transactions icon" />

@@ -31,6 +31,7 @@ import com.example.se07101campusexpenses.utils.CurrencyFormatter;
 import com.example.se07101campusexpenses.utils.DashboardTestHelper;
 import com.example.se07101campusexpenses.utils.BudgetAlertDebugger;
 import com.example.se07101campusexpenses.managers.BudgetResetManager;
+// RecurringExpenseManager import removed
 import com.github.mikephil.charting.charts.PieChart;
 import com.github.mikephil.charting.data.PieData;
 import com.github.mikephil.charting.data.PieDataSet;
@@ -67,6 +68,7 @@ public class HomeFragment extends Fragment implements MenuActivity.RefreshableFr
     private BudgetRepository budgetRepository;
     private ExpenseRepository expenseRepository;
     private BudgetResetManager budgetResetManager;
+    // RecurringExpenseManager removed
     private RecentExpenseAdapter expenseAdapter;
 
     // Data Variables
@@ -93,6 +95,7 @@ public class HomeFragment extends Fragment implements MenuActivity.RefreshableFr
         budgetRepository = new BudgetRepository(getContext());
         expenseRepository = new ExpenseRepository(getContext());
         budgetResetManager = new BudgetResetManager(getContext());
+        // RecurringExpenseManager initialization removed
     }
 
     @Override
@@ -114,6 +117,7 @@ public class HomeFragment extends Fragment implements MenuActivity.RefreshableFr
     @Override
     public void onResume() {
         super.onResume();
+        // Recurring expense generation removed
         // Refresh data when returning to dashboard
         refreshData();
     }
@@ -939,6 +943,8 @@ public class HomeFragment extends Fragment implements MenuActivity.RefreshableFr
                 return categoryName;
         }
     }
+    
+    // Recurring expense generation method removed
     
     /**
      * Helper method to format amounts in compact form

@@ -106,7 +106,7 @@
                         <ImageView
                             android:layout_width="18dp"
                             android:layout_height="18dp"
-                            android:src="@drawable/receipt_24dp"
+                            android:src="@drawable/document_simple_24dp"
                             app:tint="@color/on_surface"
                             android:layout_marginEnd="@dimen/spacing_xs"
                             android:contentDescription="Expense count icon" />
@@ -200,6 +200,8 @@
                     android:text="@string/this_year"
                     android:contentDescription="@string/filter_year_expenses" />
 
+                <!-- Recurring chip removed -->
+
             </com.google.android.material.chip.ChipGroup>
 
         </HorizontalScrollView>
@@ -237,7 +239,7 @@
                     android:textColor="@color/text_secondary"
                     android:textAlignment="center"
                     android:lineSpacingExtra="@dimen/spacing_xs"
-                    android:drawableTop="@drawable/receipt_24dp"
+                    android:drawableTop="@drawable/document_simple_24dp"
                     android:drawablePadding="@dimen/spacing_md"
                     android:drawableTint="@color/text_secondary"
                     android:visibility="gone"

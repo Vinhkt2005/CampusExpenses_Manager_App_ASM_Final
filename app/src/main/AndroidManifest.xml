@@ -126,10 +126,7 @@
             android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize"/>
             
-        <activity 
-            android:name=".RecurringExpenseActivity"
-            android:exported="false"
-            android:screenOrientation="portrait"/>
+        <!-- RecurringExpenseActivity removed -->
             
         <activity 
             android:name=".ReportsActivity"

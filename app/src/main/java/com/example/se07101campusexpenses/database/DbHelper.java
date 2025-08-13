@@ -10,7 +10,7 @@ import androidx.annotation.Nullable;
 public class DbHelper extends SQLiteOpenHelper {
     private static final String TAG = "DbHelper";
     private static final String DB_NAME = "campus_expenses.db";
-    private static final int DB_VERSION = 4; // Increased version for fixes
+    private static final int DB_VERSION = 5; // Increased version for recurring rules
 
     // Common columns
     protected static final String COL_CREATED_AT = "_created_at";
@@ -120,6 +120,25 @@ public class DbHelper extends SQLiteOpenHelper {
     protected static final String COL_BUDGET_HISTORY_DESCRIPTION = "description";
     protected static final String COL_BUDGET_HISTORY_OLD_AMOUNT = "old_amount";
     protected static final String COL_BUDGET_HISTORY_NEW_AMOUNT = "new_amount";
+
+    // Recurring Rules table
+    protected static final String DB_TABLE_RECURRING_RULES = "recurring_rules";
+    protected static final String COL_RECURRING_RULE_ID = "id";
+    protected static final String COL_RECURRING_RULE_TITLE = "title";
+    protected static final String COL_RECURRING_RULE_DESCRIPTION = "description";
+    protected static final String COL_RECURRING_RULE_AMOUNT = "amount";
+    protected static final String COL_RECURRING_RULE_CATEGORY_ID = "category_id";
+    protected static final String COL_RECURRING_RULE_USER_ID = "user_id";
+    protected static final String COL_RECURRING_RULE_FREQUENCY = "frequency";
+    protected static final String COL_RECURRING_RULE_INTERVAL = "interval";
+    protected static final String COL_RECURRING_RULE_START_DATE = "start_date";
+    protected static final String COL_RECURRING_RULE_END_DATE = "end_date";
+    protected static final String COL_RECURRING_RULE_IS_ACTIVE = "is_active";
+    protected static final String COL_RECURRING_RULE_LAST_GENERATED = "last_generated";
+    protected static final String COL_RECURRING_RULE_NEXT_GENERATION = "next_generation";
+    protected static final String COL_RECURRING_RULE_TOTAL_GENERATED = "total_generated";
+    protected static final String COL_RECURRING_RULE_NOTIFICATION_ENABLED = "notification_enabled";
+    protected static final String COL_RECURRING_RULE_NOTIFICATION_DAYS_BEFORE = "notification_days_before";
 
     public DbHelper(@Nullable Context context) {
         super(context, DB_NAME, null, DB_VERSION);
@@ -272,6 +291,32 @@ public class DbHelper extends SQLiteOpenHelper {
             db.execSQL(createBudgetHistoryTable);
             Log.d(TAG, "Budget History table created successfully");
 
+            // Create Recurring Rules table
+            String createRecurringRulesTable = "CREATE TABLE " + DB_TABLE_RECURRING_RULES + " (" +
+                    COL_RECURRING_RULE_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                    COL_RECURRING_RULE_TITLE + " TEXT NOT NULL, " +
+                    COL_RECURRING_RULE_DESCRIPTION + " TEXT, " +
+                    COL_RECURRING_RULE_AMOUNT + " REAL NOT NULL, " +
+                    COL_RECURRING_RULE_CATEGORY_ID + " INTEGER, " +
+                    COL_RECURRING_RULE_USER_ID + " INTEGER NOT NULL, " +
+                    COL_RECURRING_RULE_FREQUENCY + " TEXT NOT NULL, " +
+                    COL_RECURRING_RULE_INTERVAL + " INTEGER DEFAULT 1, " +
+                    COL_RECURRING_RULE_START_DATE + " INTEGER NOT NULL, " +
+                    COL_RECURRING_RULE_END_DATE + " INTEGER, " +
+                    COL_RECURRING_RULE_IS_ACTIVE + " INTEGER DEFAULT 1, " +
+                    COL_RECURRING_RULE_LAST_GENERATED + " INTEGER, " +
+                    COL_RECURRING_RULE_NEXT_GENERATION + " INTEGER, " +
+                    COL_RECURRING_RULE_TOTAL_GENERATED + " INTEGER DEFAULT 0, " +
+                    COL_RECURRING_RULE_NOTIFICATION_ENABLED + " INTEGER DEFAULT 1, " +
+                    COL_RECURRING_RULE_NOTIFICATION_DAYS_BEFORE + " INTEGER DEFAULT 1, " +
+                    COL_CREATED_AT + " INTEGER NOT NULL, " +
+                    COL_UPDATED_AT + " INTEGER NOT NULL, " +
+                    "FOREIGN KEY(" + COL_RECURRING_RULE_USER_ID + ") REFERENCES " + DB_TABLE_USER + "(" + COL_USER_ID + "), " +
+                    "FOREIGN KEY(" + COL_RECURRING_RULE_CATEGORY_ID + ") REFERENCES " + DB_TABLE_CATEGORY + "(" + COL_CATEGORY_ID + ")" +
+                    ")";
+            db.execSQL(createRecurringRulesTable);
+            Log.d(TAG, "Recurring Rules table created successfully");
+
             // Insert default categories
             insertDefaultCategories(db);
             
@@ -289,6 +334,7 @@ public class DbHelper extends SQLiteOpenHelper {
         
         try {
             // Drop existing tables
+            db.execSQL("DROP TABLE IF EXISTS " + DB_TABLE_RECURRING_RULES);
             db.execSQL("DROP TABLE IF EXISTS " + DB_TABLE_BUDGET_HISTORY);
             db.execSQL("DROP TABLE IF EXISTS " + DB_TABLE_NOTIFICATION);
             db.execSQL("DROP TABLE IF EXISTS " + DB_TABLE_EXPENSE);

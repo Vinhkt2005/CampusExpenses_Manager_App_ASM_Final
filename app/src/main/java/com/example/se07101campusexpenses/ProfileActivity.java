@@ -26,83 +26,113 @@ import java.util.Date;
 import java.util.Locale;
 
 /**
- * ✅ PROFILE ACTIVITY
- * Hiển thị thông tin profile của user từ database
+ * 👤 PROFILE ACTIVITY
+ * 
+ * Màn hình hiển thị và quản lý thông tin profile của user. Hiển thị đầy đủ thông tin cá nhân,
+ * thống kê chi tiêu, thông tin học tập và các tùy chọn cài đặt tài khoản.
+ * 
+ * Chức năng chính:
+ * - Hiển thị thông tin cá nhân đầy đủ (tên, email, phone, ngày sinh, giới tính)
+ * - Thống kê chi tiêu và budget (tổng chi tiêu, số giao dịch, budget hiện tại)
+ * - Thông tin học tập (trường, ngành, năm học, campus)
+ * - Trạng thái tài khoản (ngày tạo, lần đăng nhập cuối)
+ * - Các tùy chọn cài đặt (chỉnh sửa profile, đổi mật khẩu, cài đặt riêng tư)
+ * - Xác thực email và phone (verified status)
+ * 
+ * Data sources:
+ * - UserModel: Thông tin cơ bản và profile
+ * - ExpenseRepository: Thống kê chi tiêu
+ * - BudgetRepository: Thống kê budget
+ * - PreferenceManager: Session và preferences
+ * 
+ * UI Sections:
+ * 1. Profile Header: Avatar, tên, username, thông tin sinh viên
+ * 2. Quick Stats: Tổng chi tiêu, số giao dịch, ngày tham gia
+ * 3. Personal Info: Email, phone, ngày sinh, giới tính
+ * 4. Academic Info: Trường, ngành, năm học, campus
+ * 5. Account Status: Ngày tạo tài khoản, lần đăng nhập cuối
+ * 6. Settings: Các tùy chọn cài đặt tài khoản
  */
 public class ProfileActivity extends AppCompatActivity {
     
     private static final String TAG = "ProfileActivity";
     
-    // UI Components - Profile Header
-    private ImageView ivProfileAvatar;
-    private TextView tvProfileName;
-    private TextView tvProfileUsername;
-    private TextView tvProfileStudentInfo;
+    // 🔧 UI Components - Profile Header - Các thành phần header profile
+    private ImageView ivProfileAvatar;           // Avatar của user
+    private TextView tvProfileName;              // Tên đầy đủ
+    private TextView tvProfileUsername;          // Username
+    private TextView tvProfileStudentInfo;       // Thông tin sinh viên (nếu có)
     
-    // UI Components - Quick Stats
-    private TextView tvTotalExpenses;
-    private TextView tvTotalBudgets;
-    private TextView tvMemberSince;
+    // 📊 UI Components - Quick Stats - Các thành phần thống kê nhanh
+    private TextView tvTotalExpenses;            // Tổng chi tiêu
+    private TextView tvTotalBudgets;             // Tổng budget
+    private TextView tvMemberSince;              // Ngày tham gia
     
-    // UI Components - Personal Information
-    private TextView tvProfileEmail;
-    private TextView tvProfilePhone;
-    private TextView tvProfileDateOfBirth;
-    private TextView tvProfileGender;
-    private ImageView ivEmailVerified;
-    private ImageView ivPhoneVerified;
+    // 👤 UI Components - Personal Information - Thông tin cá nhân
+    private TextView tvProfileEmail;             // Email
+    private TextView tvProfilePhone;             // Số điện thoại
+    private TextView tvProfileDateOfBirth;       // Ngày sinh
+    private TextView tvProfileGender;            // Giới tính
+    private ImageView ivEmailVerified;           // Icon xác thực email
+    private ImageView ivPhoneVerified;           // Icon xác thực phone
     
-    // UI Components - Academic Information
-    private TextView tvProfileUniversity;
-    private TextView tvProfileMajor;
-    private TextView tvProfileYearOfStudy;
-    private TextView tvProfileCampus;
+    // 🎓 UI Components - Academic Information - Thông tin học tập
+    private TextView tvProfileUniversity;        // Trường đại học
+    private TextView tvProfileMajor;             // Ngành học
+    private TextView tvProfileYearOfStudy;       // Năm học
+    private TextView tvProfileCampus;            // Campus
     
-    // UI Components - Account Status
-    private TextView tvAccountCreated;
-    private TextView tvLastLogin;
+    // 🔐 UI Components - Account Status - Trạng thái tài khoản
+    private TextView tvAccountCreated;           // Ngày tạo tài khoản
+    private TextView tvLastLogin;                // Lần đăng nhập cuối
     
-    // UI Components - Settings
-    private LinearLayout layoutEditProfile;
-    private LinearLayout layoutChangePassword;
-    private LinearLayout layoutPrivacySettings;
+    // ⚙️ UI Components - Settings - Các tùy chọn cài đặt
+    private LinearLayout layoutEditProfile;      // Chỉnh sửa profile
+    private LinearLayout layoutChangePassword;   // Đổi mật khẩu
+    private LinearLayout layoutPrivacySettings;  // Cài đặt riêng tư
     
-    // Data Components
-    private UserRepository userRepository;
-    private ExpenseRepository expenseRepository;
-    private BudgetRepository budgetRepository;
-    private PreferenceManager preferenceManager;
+    // 🗄️ Data Components - Các thành phần dữ liệu
+    private UserRepository userRepository;       // Repository cho user data
+    private ExpenseRepository expenseRepository; // Repository cho expense data
+    private BudgetRepository budgetRepository;   // Repository cho budget data
+    private PreferenceManager preferenceManager; // Manager cho session và preferences
     
-    // User session
-    private int userId = -1;
-    private UserModel currentUser;
+    // 👤 User session - Thông tin session user
+    private int userId = -1;                     // ID của user hiện tại
+    private UserModel currentUser;               // UserModel object của user hiện tại
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_profile);
         
-        initViews();
-        setupToolbar();
-        setupBackPressedCallback();
-        initData();
-        setupClickListeners();
-        loadUserProfile();
+        // 🚀 Khởi tạo các thành phần
+        initViews();                 // Tìm và gán các view từ layout
+        setupToolbar();              // Thiết lập toolbar
+        setupBackPressedCallback();  // Xử lý nút back
+        initData();                  // Khởi tạo repositories và lấy user ID
+        setupClickListeners();       // Thiết lập các event listeners
+        loadUserProfile();           // Tải và hiển thị thông tin profile
     }
 
+    /**
+     * 🔍 Khởi tạo các view components từ layout
+     * Tìm và gán tất cả các view elements vào các biến instance
+     * Được tổ chức theo từng section để dễ quản lý
+     */
     private void initViews() {
-        // Profile Header
+        // 👤 Profile Header - Header chính của profile
         ivProfileAvatar = findViewById(R.id.ivProfileAvatar);
         tvProfileName = findViewById(R.id.tvProfileName);
         tvProfileUsername = findViewById(R.id.tvProfileUsername);
         tvProfileStudentInfo = findViewById(R.id.tvProfileStudentInfo);
         
-        // Quick Stats
+        // 📊 Quick Stats - Thống kê nhanh
         tvTotalExpenses = findViewById(R.id.tvTotalExpenses);
         tvTotalBudgets = findViewById(R.id.tvTotalBudgets);
         tvMemberSince = findViewById(R.id.tvMemberSince);
         
-        // Personal Information
+        // 👤 Personal Information - Thông tin cá nhân
         tvProfileEmail = findViewById(R.id.tvProfileEmail);
         tvProfilePhone = findViewById(R.id.tvProfilePhone);
         tvProfileDateOfBirth = findViewById(R.id.tvProfileDateOfBirth);
@@ -110,17 +140,17 @@ public class ProfileActivity extends AppCompatActivity {
         ivEmailVerified = findViewById(R.id.ivEmailVerified);
         ivPhoneVerified = findViewById(R.id.ivPhoneVerified);
         
-        // Academic Information
+        // 🎓 Academic Information - Thông tin học tập
         tvProfileUniversity = findViewById(R.id.tvProfileUniversity);
         tvProfileMajor = findViewById(R.id.tvProfileMajor);
         tvProfileYearOfStudy = findViewById(R.id.tvProfileYearOfStudy);
         tvProfileCampus = findViewById(R.id.tvProfileCampus);
         
-        // Account Status
+        // 🔐 Account Status - Trạng thái tài khoản
         tvAccountCreated = findViewById(R.id.tvAccountCreated);
         tvLastLogin = findViewById(R.id.tvLastLogin);
         
-        // Settings
+        // ⚙️ Settings - Các tùy chọn cài đặt
         layoutEditProfile = findViewById(R.id.layoutEditProfile);
         layoutChangePassword = findViewById(R.id.layoutChangePassword);
         layoutPrivacySettings = findViewById(R.id.layoutPrivacySettings);

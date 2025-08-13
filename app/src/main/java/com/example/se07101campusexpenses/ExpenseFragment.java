@@ -58,7 +58,7 @@ public class ExpenseFragment extends Fragment implements ExpenseAdapter.OnExpens
     private ProgressBar progressBar;
     private TextView tvEmptyState, tvTotalAmount, tvExpenseCount;
     private ChipGroup chipGroupFilters;
-    private Chip chipAll;
+    private Chip chipAll, chipToday; // Added chipToday
     private FloatingActionButton fabAddExpense;
 
     // Data Components
@@ -71,7 +71,7 @@ public class ExpenseFragment extends Fragment implements ExpenseAdapter.OnExpens
     private List<ExpenseModel> allExpenses = new ArrayList<>();
     private List<ExpenseModel> filteredExpenses = new ArrayList<>();
     private int userId;
-    private String currentFilter = "ALL";
+    private String currentFilter = "TODAY"; // Changed default from "ALL" to "TODAY"
     private double totalAmount = 0.0;
 
     public ExpenseFragment() {
@@ -159,6 +159,7 @@ public class ExpenseFragment extends Fragment implements ExpenseAdapter.OnExpens
         tvExpenseCount = view.findViewById(R.id.tvExpenseCount);
         chipGroupFilters = view.findViewById(R.id.chipGroupFilters);
         chipAll = view.findViewById(R.id.chipAll);
+        chipToday = view.findViewById(R.id.chipToday); // Added findViewById for chipToday
         fabAddExpense = view.findViewById(R.id.fabAddExpense);
     }
 
@@ -179,7 +180,8 @@ public class ExpenseFragment extends Fragment implements ExpenseAdapter.OnExpens
     }
 
     private void setupFilters() {
-        chipAll.setChecked(true);
+        // Set default filter to TODAY instead of ALL
+        chipToday.setChecked(true); // Changed from chipAll.setChecked(true)
         
         chipGroupFilters.setOnCheckedStateChangeListener((group, checkedIds) -> {
             if (checkedIds.isEmpty()) return;
@@ -351,6 +353,10 @@ public class ExpenseFragment extends Fragment implements ExpenseAdapter.OnExpens
                     }
                 }
                 break;
+                
+            case "RECURRING":
+                // Recurring filter removed - no expenses will match
+                break;
         }
         
         // Sort by date (newest first)
@@ -425,6 +431,9 @@ public class ExpenseFragment extends Fragment implements ExpenseAdapter.OnExpens
                         break;
                     case "YEAR":
                         emptyMessage = "No expenses this year\nTap + to add your first expense";
+                        break;
+                    case "RECURRING":
+                        emptyMessage = "Recurring expenses feature removed";
                         break;
                     default:
                         emptyMessage = "No expenses yet\nTap + to add your first expense";
@@ -559,6 +568,127 @@ public class ExpenseFragment extends Fragment implements ExpenseAdapter.OnExpens
         String searchQuery = query.toLowerCase().trim();
         filteredExpenses.clear();
         
+        // Check if query is a month search (e.g., "august", "8", "08")
+        if (isMonthSearch(searchQuery)) {
+            searchByMonth(searchQuery);
+        } else {
+            // Regular text search
+            searchByText(searchQuery);
+        }
+        
+        if (expenseAdapter != null) {
+            expenseAdapter.updateExpenses(filteredExpenses);
+        }
+        updateSummary();
+        updateEmptyState();
+        
+        Log.d(TAG, "Search performed: " + query + ", found " + filteredExpenses.size() + " results");
+    }
+    
+    /**
+     * Check if the search query is for month search
+     */
+    private boolean isMonthSearch(String query) {
+        // Check for month patterns
+        String[] monthPatterns = {
+            "month", "january", "february", "march", "april", "may", "june",
+            "july", "august", "september", "october", "november", "december",
+            "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"
+        };
+        
+        for (String pattern : monthPatterns) {
+            if (query.contains(pattern)) {
+                return true;
+            }
+        }
+        
+        // Check for month numbers (1-12 or 01-12)
+        if (query.matches(".*\\b(0?[1-9]|1[0-2])\\b.*")) {
+            return true;
+        }
+        
+        return false;
+    }
+    
+    /**
+     * Search expenses by month
+     */
+    private void searchByMonth(String query) {
+        try {
+            int targetMonth = extractMonthFromQuery(query);
+            int targetYear = Calendar.getInstance().get(Calendar.YEAR); // Default to current year
+            
+            if (targetMonth > 0) {
+                // Get date range for target month
+                Calendar calendar = Calendar.getInstance();
+                calendar.set(Calendar.YEAR, targetYear);
+                calendar.set(Calendar.MONTH, targetMonth - 1); // Calendar.MONTH is 0-based
+                calendar.set(Calendar.DAY_OF_MONTH, 1);
+                calendar.set(Calendar.HOUR_OF_DAY, 0);
+                calendar.set(Calendar.MINUTE, 0);
+                calendar.set(Calendar.SECOND, 0);
+                calendar.set(Calendar.MILLISECOND, 0);
+                Date monthStart = calendar.getTime();
+                
+                calendar.add(Calendar.MONTH, 1);
+                calendar.add(Calendar.DAY_OF_MONTH, -1);
+                calendar.set(Calendar.HOUR_OF_DAY, 23);
+                calendar.set(Calendar.MINUTE, 59);
+                calendar.set(Calendar.SECOND, 59);
+                Date monthEnd = calendar.getTime();
+                
+                // Filter expenses by date range
+                for (ExpenseModel expense : allExpenses) {
+                    if (expense != null && expense.getTransactionDate() != null) {
+                        Date expenseDate = expense.getTransactionDate();
+                        if (expenseDate.after(monthStart) && expenseDate.before(monthEnd)) {
+                            filteredExpenses.add(expense);
+                        }
+                    }
+                }
+                
+                Log.d(TAG, "Month search: " + targetMonth + "/" + targetYear + 
+                      " - Found " + filteredExpenses.size() + " expenses");
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "Error in month search", e);
+            // Fallback to text search if month search fails
+            searchByText(query);
+        }
+    }
+    
+    /**
+     * Extract month number from search query
+     */
+    private int extractMonthFromQuery(String query) {
+        // English month names
+        if (query.contains("january") || query.contains("jan")) return 1;
+        if (query.contains("february") || query.contains("feb")) return 2;
+        if (query.contains("march") || query.contains("mar")) return 3;
+        if (query.contains("april") || query.contains("apr")) return 4;
+        if (query.contains("may")) return 5;
+        if (query.contains("june") || query.contains("jun")) return 6;
+        if (query.contains("july") || query.contains("jul")) return 7;
+        if (query.contains("august") || query.contains("aug")) return 8;
+        if (query.contains("september") || query.contains("sep")) return 9;
+        if (query.contains("october") || query.contains("oct")) return 10;
+        if (query.contains("november") || query.contains("nov")) return 11;
+        if (query.contains("december") || query.contains("dec")) return 12;
+        
+        // Extract month number (1-12 or 01-12)
+        java.util.regex.Pattern pattern = java.util.regex.Pattern.compile("\\b(0?[1-9]|1[0-2])\\b");
+        java.util.regex.Matcher matcher = pattern.matcher(query);
+        if (matcher.find()) {
+            return Integer.parseInt(matcher.group());
+        }
+        
+        return -1;
+    }
+    
+    /**
+     * Regular text search (original search logic)
+     */
+    private void searchByText(String searchQuery) {
         for (ExpenseModel expense : allExpenses) {
             if (expense != null) {
                 boolean matches = false;
@@ -586,14 +716,6 @@ public class ExpenseFragment extends Fragment implements ExpenseAdapter.OnExpens
                 }
             }
         }
-        
-        if (expenseAdapter != null) {
-            expenseAdapter.updateExpenses(filteredExpenses);
-        }
-        updateSummary();
-        updateEmptyState();
-        
-        Log.d(TAG, "Search performed: " + query + ", found " + filteredExpenses.size() + " results");
     }
 
     @Override

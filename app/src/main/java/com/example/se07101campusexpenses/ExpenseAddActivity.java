@@ -12,8 +12,10 @@ import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.Button;
-import android.widget.CheckBox;
+import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.ProgressBar;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -21,6 +23,7 @@ import androidx.appcompat.widget.Toolbar;
 
 import com.example.se07101campusexpenses.database.*;
 import com.example.se07101campusexpenses.managers.ExpenseManager;
+// RecurringExpenseManager import removed
 import com.example.se07101campusexpenses.utils.DateUtils;
 import com.example.se07101campusexpenses.utils.PreferenceManager;
 import com.example.se07101campusexpenses.utils.ValidationUtils;
@@ -51,7 +54,7 @@ public class ExpenseAddActivity extends AppCompatActivity {
     private TextInputEditText edtAmount, edtDescription, edtDate, edtTime;
     private AutoCompleteTextView spinnerCategory;
     private GridLayout gridQuickCategories;
-    private CheckBox cbEssential, cbRecurring;
+    // Recurring expense UI components removed
     private Button btnSave, btnCancel;
     private ProgressBar progressBar;
     
@@ -61,15 +64,20 @@ public class ExpenseAddActivity extends AppCompatActivity {
     private CategoryRepository categoryRepository;
     private BudgetRepository budgetRepository;
     private PreferenceManager preferenceManager;
+    // RecurringExpenseManager removed
     
     // Data Variables
     private List<CategoryModel> categories;
     private List<BudgetModel> budgets;
     private Date selectedDate;
     private Date selectedTime;
+    // selectedEndDate removed
     private int userId;
     private ExpenseModel editingExpense; // For edit mode
     private CategoryModel selectedCategory;
+    
+    // Currency formatting
+    private CurrencyTextWatcher currencyTextWatcher;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -100,8 +108,7 @@ public class ExpenseAddActivity extends AppCompatActivity {
         spinnerCategory = findViewById(R.id.spinnerCategory);
         gridQuickCategories = findViewById(R.id.gridQuickCategories);
         
-        cbEssential = findViewById(R.id.cbEssential);
-        cbRecurring = findViewById(R.id.cbRecurring);
+        // Recurring expense components removed
         
         btnSave = findViewById(R.id.btnSave);
         btnCancel = findViewById(R.id.btnCancel);
@@ -123,6 +130,8 @@ public class ExpenseAddActivity extends AppCompatActivity {
         expenseRepository = new ExpenseRepository(this);
         categoryRepository = new CategoryRepository(this);
         budgetRepository = new BudgetRepository(this);
+        preferenceManager = new PreferenceManager(this);
+        // RecurringExpenseManager initialization removed
         
         categories = new ArrayList<>();
         budgets = new ArrayList<>();
@@ -342,7 +351,8 @@ public class ExpenseAddActivity extends AppCompatActivity {
         edtTime.setOnClickListener(v -> showTimePicker());
         
         // Add currency formatting to amount field
-        edtAmount.addTextChangedListener(new CurrencyTextWatcher(edtAmount));
+        currencyTextWatcher = new CurrencyTextWatcher(edtAmount);
+        edtAmount.addTextChangedListener(currencyTextWatcher);
         
         // Clear errors when user starts typing
         edtAmount.setOnFocusChangeListener((v, hasFocus) -> {
@@ -352,7 +362,11 @@ public class ExpenseAddActivity extends AppCompatActivity {
         edtDescription.setOnFocusChangeListener((v, hasFocus) -> {
             if (hasFocus) tilDescription.setError(null);
         });
+        
+        // Recurring expense logic removed
     }
+    
+    // All recurring expense methods removed
 
     private void checkEditMode() {
         Intent intent = getIntent();
@@ -396,7 +410,10 @@ public class ExpenseAddActivity extends AppCompatActivity {
     private void populateFieldsForEdit() {
         if (editingExpense == null) return;
         
-        edtAmount.setText(String.valueOf(editingExpense.getAmount()));
+        // Set amount without triggering CurrencyTextWatcher
+        edtAmount.removeTextChangedListener(currencyTextWatcher);
+        edtAmount.setText(CurrencyTextWatcher.formatNumber((long) editingExpense.getAmount()));
+        edtAmount.addTextChangedListener(currencyTextWatcher);
         edtDescription.setText(editingExpense.getDescription());
         
         selectedDate = editingExpense.getTransactionDate();
@@ -405,8 +422,7 @@ public class ExpenseAddActivity extends AppCompatActivity {
         edtDate.setText(DateUtils.formatDate(selectedDate));
         edtTime.setText(DateUtils.formatTime(selectedTime));
         
-        cbEssential.setChecked(editingExpense.isEssential());
-        cbRecurring.setChecked(editingExpense.isRecurring());
+                    // Recurring expense removed
         
         // Set category after categories are loaded
         for (CategoryModel category : categories) {
@@ -616,6 +632,8 @@ public class ExpenseAddActivity extends AppCompatActivity {
                 } else {
                     // Add new expense
                     result = expenseManager.addExpense(expense);
+                    
+                    // Recurring expense creation removed
                 }
                 
                 runOnUiThread(() -> {
@@ -623,6 +641,9 @@ public class ExpenseAddActivity extends AppCompatActivity {
                     if (result > 0) {
                         String message = editingExpense != null ? 
                             "Expense updated successfully!" : "Expense added successfully!";
+                        
+                        // Recurring rule message removed
+                        
                         showSuccess(message);
                         
                         // ✅ Check budget alerts after saving expense
@@ -644,6 +665,8 @@ public class ExpenseAddActivity extends AppCompatActivity {
             }
         }).start();
     }
+    
+    // All recurring rule methods removed
 
     private boolean validateInputs() {
         boolean isValid = true;
@@ -725,8 +748,9 @@ public class ExpenseAddActivity extends AppCompatActivity {
         dateCalendar.set(Calendar.MILLISECOND, 0);
         
         expense.setTransactionDate(dateCalendar.getTime());
-        expense.setEssential(cbEssential.isChecked());
-        expense.setRecurring(cbRecurring.isChecked());
+        // Essential expense removed - always set to false
+        expense.setEssential(false);
+        // expense.setRecurring(false); // Always false now - method removed
         expense.setUserId(userId);
         
         // Set category
@@ -735,7 +759,6 @@ public class ExpenseAddActivity extends AppCompatActivity {
         }
         
         // Set default payment method
-        // expense.setPaymentMethod(preferenceManager.getDefaultPaymentMethod()); // TODO: Add this method to PreferenceManager
         expense.setPaymentMethod("Cash"); // Default payment method
         
         return expense;
@@ -806,8 +829,8 @@ public class ExpenseAddActivity extends AppCompatActivity {
         return !amount.isEmpty() || 
                !description.isEmpty() || 
                selectedCategory != null ||
-               cbEssential.isChecked() ||
-               cbRecurring.isChecked();
+               false ||
+               false; // Recurring expense removed
     }
     
     private void clearForm() {
@@ -815,8 +838,9 @@ public class ExpenseAddActivity extends AppCompatActivity {
         edtDescription.setText("");
         spinnerCategory.setText("Select Category", false);
         selectedCategory = null;
-        cbEssential.setChecked(false);
-        cbRecurring.setChecked(false);
+        // Recurring expense removed
+        
+        // Recurring expense fields removed
         
         // Clear category selections
         clearCategorySelections();
@@ -826,7 +850,7 @@ public class ExpenseAddActivity extends AppCompatActivity {
         selectedDate = calendar.getTime();
         selectedTime = calendar.getTime();
         edtDate.setText(DateUtils.formatDate(selectedDate));
-        edtTime.setText(DateUtils.formatTime(selectedTime));
+        edtTime.setText(DateUtils.formatDate(selectedTime));
         
         clearErrors();
     }

@@ -563,6 +563,41 @@ public class BudgetRepository {
         return 0.0;
     }
     
+    // ✅ NEW: Get total spent amount for user within date range
+    public double getTotalSpentAmountByDateRange(int userId, Date startDate, Date endDate) {
+        SQLiteDatabase db = null;
+        Cursor cursor = null;
+        
+        try {
+            db = dbHelper.getReadableDatabase();
+            
+            // Get spent amount from actual expenses within date range
+            String query = "SELECT SUM(" + DbHelper.COL_EXPENSE_AMOUNT + ") as total " +
+                          "FROM " + DbHelper.DB_TABLE_EXPENSE + " " +
+                          "WHERE " + DbHelper.COL_EXPENSE_USER_ID + " = ? " +
+                          "AND " + DbHelper.COL_EXPENSE_TRANSACTION_DATE + " >= ? " +
+                          "AND " + DbHelper.COL_EXPENSE_TRANSACTION_DATE + " <= ?";
+            
+            cursor = db.rawQuery(query, new String[]{
+                String.valueOf(userId),
+                String.valueOf(startDate.getTime()),
+                String.valueOf(endDate.getTime())
+            });
+
+            if (cursor != null && cursor.moveToFirst()) {
+                return cursor.getDouble(0);
+            }
+            
+        } catch (Exception e) {
+            Log.e(TAG, "Error getting total spent amount by date range", e);
+        } finally {
+            if (cursor != null) cursor.close();
+            if (db != null) db.close();
+        }
+        
+        return 0.0;
+    }
+    
     // ✅ NEW: Get spent amount for specific budget from expenses
     public double getSpentAmountForBudget(int budgetId, int userId) {
         SQLiteDatabase db = null;

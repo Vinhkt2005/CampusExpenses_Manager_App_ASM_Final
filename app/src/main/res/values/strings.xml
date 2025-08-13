@@ -45,14 +45,14 @@
     <string name="menu_settings">Settings</string>
     
     <!-- Financial Overview -->
-    <string name="total_budget">Tổng Budget</string>
-    <string name="balance">Còn Lại</string>
+    <string name="total_budget">Total Budget</string>
+    <string name="balance">Balance</string>
     
     <!-- Budget Reset -->
-    <string name="budget_reset_title">Tháng mới - Reset Budget</string>
-    <string name="budget_reset_message">Budgets đã được reset cho tháng mới. Hãy kiểm tra và cập nhật nếu cần!</string>
-    <string name="budget_reset_action">Xem Budgets</string>
-    <string name="no_budget_set_new_month">Chưa có budget cho tháng này. Hãy tạo budget mới!</string>
+    <string name="budget_reset_title">New Month - Reset Budget</string>
+    <string name="budget_reset_message">Budgets have been reset for the new month. Please check and update if needed!</string>
+    <string name="budget_reset_action">View Budgets</string>
+    <string name="no_budget_set_new_month">No budget set for this month. Please create a new budget!</string>
     
     <!-- Budget Management -->
     <string name="edit_budget">Edit Budget</string>
@@ -68,6 +68,23 @@
     <string name="expense_category">Category</string>
     <string name="expense_date">Date</string>
     <string name="expense_time">Time</string>
+    
+    <!-- Essential & Recurring Expenses -->
+    <string name="essential_expense">Essential Expense</string>
+    <string name="recurring_expense">Recurring Expense</string>
+    <string name="priority_level">Priority Level</string>
+    <string name="low">Low</string>
+    <string name="medium">Medium</string>
+    <string name="high">High</string>
+    <string name="essential_budget_impact">⚠️ Essential expenses have priority over discretionary spending</string>
+    <string name="frequency">Frequency</string>
+    <string name="every">Every</string>
+    <string name="day">Day</string>
+    <string name="week">Week</string>
+    <string name="month">Month</string>
+    <string name="year">Year</string>
+    <string name="end_date">End Date</string>
+    <string name="no_end_date">No end date</string>
     
     <!-- Expense Summary -->
     <string name="default_amount_vnd">₫0</string>
@@ -147,6 +164,11 @@
     <string name="filter_week_expenses">Show this week\'s expenses</string>
     <string name="filter_month_expenses">Show this month\'s expenses</string>
     <string name="filter_year_expenses">Show this year\'s expenses</string>
+    <string name="recurring_expenses">Recurring</string>
+    <string name="filter_recurring_expenses">Show recurring expenses only</string>
+    <string name="recurring">Recurring</string>
+    <string name="recurring_indicator">Recurring expense indicator</string>
+    <string name="recurring_label">Recurring expense label</string>
     <string name="expenses_list">List of expenses</string>
     <string name="empty_expenses_icon">No expenses icon</string>
     
@@ -188,7 +210,7 @@
     <string name="password_min_length">Password must be at least 6 characters</string>
     <string name="invalid_credentials">Invalid username/email or password</string>
     <string name="remember_me">Remember me</string>
-    <string name="forgot_password">Forgot Password?</string>
+
     <string name="register_prompt">Don\'t have an account? Register</string>
     <string name="username_or_email">Username or Email</string>
     <string name="password">Password</string>
@@ -222,24 +244,7 @@
     <string name="error_load_reports">Failed to load reports</string>
     <string name="error_initialization">Failed to initialize application</string>
     
-    <!-- Reset Password Strings -->
-    <string name="reset_password">Reset Password</string>
-    <string name="change_your_password">Change Your Password</string>
-    <string name="current_password">Current Password</string>
-    <string name="current_password_input">Current password input field</string>
-    <string name="new_password">New Password</string>
-    <string name="new_password_input">New password input field</string>
-    <string name="confirm_new_password">Confirm New Password</string>
-    <string name="confirm_new_password_input">Confirm new password input field</string>
-    <string name="update_password">Update Password</string>
-    <string name="error_user_not_found">User not found</string>
-    <string name="error_current_password_incorrect">Current password is incorrect</string>
-    <string name="success_password_updated">Password updated successfully</string>
-    <string name="error_password_update_failed">Failed to update password. Please try again.</string>
-    <string name="error_password_update_exception">An error occurred while updating password</string>
-    <string name="error_current_password_required">Please enter your current password</string>
-    <string name="error_confirm_password_required">Please confirm your new password</string>
-    <string name="error_new_password_same_as_current">New password must be different from current password</string>
+
     
     <!-- Onboarding Strings -->
     <string name="onboarding_title_track_expenses">Track Your Expenses</string>
@@ -269,7 +274,7 @@
     <string name="time_selection">Time selection field</string>
     <string name="quick_categories">Quick Categories</string>
     <string name="options">Options</string>
-    <string name="essential_expense">Essential expense</string>
+
     <string name="save_expense">Save Expense</string>
     
     <!-- Budget Edit Strings -->
@@ -289,20 +294,7 @@
     <string name="budget_status_icon">Budget status information icon</string>
     <string name="warning_icon">Warning icon</string>
     
-    <!-- Forgot Password Strings -->
-    <string name="forgot_password_title">Forgot Password?</string>
-    <string name="forgot_password_subtitle">Don\'t worry, we\'ll help you reset it</string>
-    <string name="reset_password_instructions">Enter your email address and we\'ll send you a link to reset your password</string>
-    <string name="email_address">Email Address</string>
-    <string name="email_input">Email address input field</string>
-    <string name="send_reset_link">Send Reset Link</string>
-    <string name="reset_link_sent">Reset link has been sent to your email</string>
-    <string name="or">or</string>
-    <string name="remember_password">Remember your password? </string>
-    <string name="sign_in">Sign In</string>
-    <string name="back_to_login">Back to login screen</string>
-    <string name="forgot_password_icon">Forgot password icon</string>
-    <string name="success_icon">Success check icon</string>
+
     
     <!-- Login Strings -->
     <string name="app_tagline">Track your campus expenses smartly</string>
@@ -310,10 +302,22 @@
     <string name="sign_in_to_continue">Sign in to continue to your account</string>
     <string name="username_email_input">Username or email input field</string>
     <string name="password_input">Password input field</string>
-    <string name="forgot_password_link">Forgot password link</string>
+
     <string name="dont_have_account">Don\'t have an account? </string>
     <string name="sign_up">Sign Up</string>
     <string name="register_account">Register new account</string>
+    
+    <!-- Additional strings for existing layouts -->
+    <string name="sign_in">Sign In</string>
+    <string name="or">or</string>
+    <string name="email_address">Email Address</string>
+    <string name="email_input">Email address input field</string>
+    <string name="current_password">Current Password</string>
+    <string name="current_password_input">Current password input field</string>
+    <string name="new_password">New Password</string>
+    <string name="new_password_input">New password input field</string>
+    <string name="confirm_new_password">Confirm New Password</string>
+    <string name="confirm_new_password_input">Confirm new password input field</string>
     
     <!-- Menu Activity Strings -->
     <string name="main_toolbar">Main application toolbar</string>
@@ -330,16 +334,13 @@
     <string name="logout">Logout</string>
     
     <!-- Recurring Expense Strings -->
-    <string name="recurring_expense">Recurring Expense</string>
     <string name="basic_information">Basic Information</string>
     <string name="recurrence_settings">Recurrence Settings</string>
-    <string name="frequency">Frequency</string>
     <string name="monthly">Monthly</string>
     <string name="frequency_selection">Frequency selection dropdown</string>
     <string name="start_date">Start Date</string>
     <string name="start_date_selection">Start date selection field</string>
     <string name="end_date_optional">End Date (Optional)</string>
-    <string name="no_end_date">No end date</string>
     <string name="end_date_selection">End date selection field</string>
     <string name="day_of_month">Day of Month</string>
     <string name="default_day">1</string>
@@ -542,9 +543,6 @@
     <string name="essential_indicator">Essential expense indicator</string>
     <string name="essential">Essential</string>
     <string name="essential_label">Essential expense label</string>
-    <string name="recurring_indicator">Recurring expense indicator</string>
-    <string name="recurring">Recurring</string>
-    <string name="recurring_label">Recurring expense label</string>
     
     <!-- Expense Recent Item Strings -->
     <string name="recent_expense_item">Recent expense item</string>

@@ -1,24 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 🔽 BOTTOM NAVIGATION MENU - QUICK ACCESS MENU -->
+<!-- 
+    Menu này định nghĩa các tab chính trong bottom navigation bar.
+    Bottom navigation cung cấp quick access đến các chức năng chính của app.
+    
+    🎯 Các tab chính:
+    - Home: Dashboard chính với tổng quan
+    - Expenses: Quản lý chi tiêu
+    - Budgets: Quản lý budget
+    - Reports: Báo cáo và thống kê
+    
+    📱 Behavior:
+    - Luôn hiển thị ở bottom của màn hình
+    - Đồng bộ với ViewPager2
+    - Có active indicator để hiển thị tab đang được chọn
+    - Material Design 3 styling với elevation
+    
+    🔄 Navigation Flow:
+    - User tap tab → ViewPager2 chuyển đến fragment tương ứng
+    - User swipe ViewPager2 → Bottom navigation cập nhật selection
+    - Reports tab chuyển đến ReportsActivity (không thay đổi bottom nav)
+-->
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     
+    <!-- 🏠 Home Tab -->
+    <!-- Tab đầu tiên - Dashboard chính với tổng quan chi tiêu và budget -->
     <item
         android:id="@+id/nav_home"
         android:icon="@drawable/home_24dp"
         android:title="@string/menu_home" />
     
+    <!-- 📄 Expenses Tab -->
+    <!-- Tab thứ hai - Quản lý chi tiêu, danh sách expenses, thêm/sửa/xóa -->
     <item
         android:id="@+id/nav_expenses"
-        android:icon="@drawable/receipt_24dp"
+        android:icon="@drawable/document_simple_24dp"
         android:title="@string/menu_expenses" />
     
+    <!-- 💰 Budgets Tab -->
+    <!-- Tab thứ ba - Quản lý budget, tạo/sửa/xóa budget, theo dõi spending -->
     <item
         android:id="@+id/nav_budgets"
         android:icon="@drawable/savings_24dp"
         android:title="@string/menu_budgets" />
     
+    <!-- 📊 Reports Tab -->
+    <!-- Tab thứ tư - Báo cáo, thống kê, biểu đồ chi tiêu theo danh mục -->
     <item
         android:id="@+id/nav_reports"
         android:icon="@drawable/analytics_24dp"
         android:title="@string/menu_reports" />
-    
+        
 </menu>

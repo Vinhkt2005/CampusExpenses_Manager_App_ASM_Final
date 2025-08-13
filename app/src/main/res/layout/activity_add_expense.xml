@@ -251,20 +251,7 @@
                         style="@style/TextTitle"
                         android:layout_marginBottom="@dimen/spacing_md" />
 
-                    <!-- Essential Checkbox -->
-                    <CheckBox
-                        android:id="@+id/cbEssential"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/essential_expense"
-                        android:layout_marginBottom="@dimen/spacing_sm" />
-
-                    <!-- Recurring Checkbox -->
-                    <CheckBox
-                        android:id="@+id/cbRecurring"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/recurring_expense" />
+                    <!-- Options content can be added here in the future -->
 
                 </LinearLayout>
 

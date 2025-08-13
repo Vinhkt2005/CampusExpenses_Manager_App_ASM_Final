@@ -92,10 +92,11 @@
                         android:id="@+id/edtFullName"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:inputType="textPersonName"
+                        android:inputType="textPersonName|textCapWords"
                         android:maxLines="1"
                         android:minHeight="48dp"
-                        android:contentDescription="@string/full_name_input" />
+                        android:contentDescription="@string/full_name_input"
+                        android:digits="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ -'" />
 
                 </com.google.android.material.textfield.TextInputLayout>
 

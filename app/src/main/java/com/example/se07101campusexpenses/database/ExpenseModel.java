@@ -20,15 +20,7 @@ public class ExpenseModel {
     private String vendor;
     private String receiptPath; // Path to receipt image
     
-    // Recurring expense fields
-    private boolean isRecurring;
-    private String recurringType; // DAILY, WEEKLY, MONTHLY, YEARLY
-    private int recurringInterval; // Every X days/weeks/months
-    private Date recurringStartDate;
-    private Date recurringEndDate;
-    private int parentExpenseId; // For recurring expense instances
-    private int dayOfMonth; // For monthly recurring (1-31)
-    private int dayOfWeek; // For weekly recurring (1-7, Sunday=1)
+    // Recurring expense fields removed
     
     // Status and metadata
     private String status; // PENDING, CONFIRMED, CANCELLED, REFUNDED
@@ -49,13 +41,9 @@ public class ExpenseModel {
         this.transactionDate = new Date();
         this.status = "CONFIRMED";
         this.paymentMethod = "CASH";
-        this.isRecurring = false;
         this.isEssential = false;
         this.priority = 3;
-        this.recurringInterval = 1;
         this.reminderEnabled = false;
-        this.dayOfMonth = 1;
-        this.dayOfWeek = 1;
     }
     
     public ExpenseModel(int id, String title, double amount, int categoryId, int userId) {
@@ -189,76 +177,7 @@ public class ExpenseModel {
         this.updatedAt = new Date();
     }
 
-    public boolean isRecurring() {
-        return isRecurring;
-    }
-
-    public void setRecurring(boolean recurring) {
-        isRecurring = recurring;
-        this.updatedAt = new Date();
-    }
-
-    public String getRecurringType() {
-        return recurringType;
-    }
-
-    public void setRecurringType(String recurringType) {
-        this.recurringType = recurringType;
-        this.updatedAt = new Date();
-    }
-
-    public int getRecurringInterval() {
-        return recurringInterval;
-    }
-
-    public void setRecurringInterval(int recurringInterval) {
-        this.recurringInterval = recurringInterval;
-        this.updatedAt = new Date();
-    }
-
-    public Date getRecurringStartDate() {
-        return recurringStartDate;
-    }
-
-    public void setRecurringStartDate(Date recurringStartDate) {
-        this.recurringStartDate = recurringStartDate;
-        this.updatedAt = new Date();
-    }
-
-    public Date getRecurringEndDate() {
-        return recurringEndDate;
-    }
-
-    public void setRecurringEndDate(Date recurringEndDate) {
-        this.recurringEndDate = recurringEndDate;
-        this.updatedAt = new Date();
-    }
-
-    public int getParentExpenseId() {
-        return parentExpenseId;
-    }
-
-    public void setParentExpenseId(int parentExpenseId) {
-        this.parentExpenseId = parentExpenseId;
-    }
-
-    public int getDayOfMonth() {
-        return dayOfMonth;
-    }
-
-    public void setDayOfMonth(int dayOfMonth) {
-        this.dayOfMonth = dayOfMonth;
-        this.updatedAt = new Date();
-    }
-
-    public int getDayOfWeek() {
-        return dayOfWeek;
-    }
-
-    public void setDayOfWeek(int dayOfWeek) {
-        this.dayOfWeek = dayOfWeek;
-        this.updatedAt = new Date();
-    }
+    // Recurring expense getters and setters removed
 
     public String getStatus() {
         return status;
@@ -330,76 +249,7 @@ public class ExpenseModel {
         this.updatedAt = updatedAt;
     }
     
-    // Utility methods for recurring expenses
-    public Date getNextOccurrenceDate() {
-        if (!isRecurring || recurringStartDate == null) {
-            return null;
-        }
-        
-        Calendar calendar = Calendar.getInstance();
-        calendar.setTime(recurringStartDate);
-        
-        switch (recurringType.toUpperCase()) {
-            case "DAILY":
-                calendar.add(Calendar.DAY_OF_MONTH, recurringInterval);
-                break;
-            case "WEEKLY":
-                calendar.add(Calendar.WEEK_OF_YEAR, recurringInterval);
-                break;
-            case "MONTHLY":
-                calendar.add(Calendar.MONTH, recurringInterval);
-                if (dayOfMonth > 0) {
-                    calendar.set(Calendar.DAY_OF_MONTH, Math.min(dayOfMonth, calendar.getActualMaximum(Calendar.DAY_OF_MONTH)));
-                }
-                break;
-            case "YEARLY":
-                calendar.add(Calendar.YEAR, recurringInterval);
-                break;
-        }
-        
-        return calendar.getTime();
-    }
-    
-    public boolean isRecurringActive() {
-        if (!isRecurring) return false;
-        if (recurringEndDate == null) return true;
-        return new Date().before(recurringEndDate);
-    }
-    
-    public String getRecurringDescription() {
-        if (!isRecurring) return "";
-        
-        StringBuilder desc = new StringBuilder();
-        desc.append("Every ");
-        
-        if (recurringInterval > 1) {
-            desc.append(recurringInterval).append(" ");
-        }
-        
-        switch (recurringType.toLowerCase()) {
-            case "daily":
-                desc.append(recurringInterval == 1 ? "day" : "days");
-                break;
-            case "weekly":
-                desc.append(recurringInterval == 1 ? "week" : "weeks");
-                break;
-            case "monthly":
-                desc.append(recurringInterval == 1 ? "month" : "months");
-                if (dayOfMonth > 0) {
-                    desc.append(" on day ").append(dayOfMonth);
-                }
-                break;
-            case "yearly":
-                desc.append(recurringInterval == 1 ? "year" : "years");
-                break;
-        }
-        
-        if (recurringEndDate != null) {
-            desc.append(" until ").append(android.text.format.DateFormat.format("MMM dd, yyyy", recurringEndDate));
-        }
-        
-        return desc.toString();
-    }
+    // Recurring expense utility methods removed
     
     public String getFormattedAmount() {
         return String.format("$%.2f", amount);

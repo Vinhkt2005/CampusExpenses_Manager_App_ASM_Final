@@ -18,8 +18,20 @@ public class ExpenseRepository {
     public ExpenseRepository(Context context) {
         dbHelper = new DbHelper(context);
     }
+    
+    public void open() {
+        // Method for consistency with other repositories
+    }
+    
+    public void close() {
+        // Method for consistency with other repositories
+    }
 
     public long addExpense(ExpenseModel expense) {
+        return createExpense(expense);
+    }
+    
+    public long createExpense(ExpenseModel expense) {
         SQLiteDatabase db = null;
         try {
             db = dbHelper.getWritableDatabase();
@@ -28,9 +40,10 @@ public class ExpenseRepository {
             values.put(DbHelper.COL_EXPENSE_TITLE, expense.getTitle());
             values.put(DbHelper.COL_EXPENSE_AMOUNT, expense.getAmount());
             values.put(DbHelper.COL_EXPENSE_CATEGORY_ID, expense.getCategoryId());
-                values.put(DbHelper.COL_EXPENSE_TRANSACTION_DATE, expense.getTransactionDate().getTime());
+            values.put(DbHelper.COL_EXPENSE_TRANSACTION_DATE, expense.getTransactionDate().getTime());
             values.put(DbHelper.COL_EXPENSE_DESCRIPTION, expense.getDescription());
             values.put(DbHelper.COL_EXPENSE_IS_ESSENTIAL, expense.isEssential() ? 1 : 0);
+            values.put(DbHelper.COL_EXPENSE_IS_RECURRING, 0); // Always false now
             values.put(DbHelper.COL_EXPENSE_USER_ID, expense.getUserId());
             values.put(DbHelper.COL_EXPENSE_BUDGET_ID, expense.getBudgetId());
             values.put(DbHelper.COL_CREATED_AT, new Date().getTime());
@@ -276,6 +289,7 @@ public class ExpenseRepository {
             values.put(DbHelper.COL_EXPENSE_TRANSACTION_DATE, expense.getTransactionDate().getTime());
             values.put(DbHelper.COL_EXPENSE_DESCRIPTION, expense.getDescription());
             values.put(DbHelper.COL_EXPENSE_IS_ESSENTIAL, expense.isEssential() ? 1 : 0);
+            values.put(DbHelper.COL_EXPENSE_IS_RECURRING, 0); // Always false now
             values.put(DbHelper.COL_EXPENSE_BUDGET_ID, expense.getBudgetId());
             values.put(DbHelper.COL_UPDATED_AT, new Date().getTime());
 
@@ -388,6 +402,48 @@ public class ExpenseRepository {
         
         return total;
     }
+    
+    /**
+     * ✅ Get expenses by date range for a specific user
+     */
+    @SuppressLint("Range")
+    public List<ExpenseModel> getExpensesByDateRange(int userId, Date startDate, Date endDate) {
+        List<ExpenseModel> expenses = new ArrayList<>();
+        SQLiteDatabase db = null;
+        Cursor cursor = null;
+        
+        try {
+            db = dbHelper.getReadableDatabase();
+            String query = "SELECT * FROM " + DbHelper.DB_TABLE_EXPENSE + 
+                          " WHERE " + DbHelper.COL_EXPENSE_USER_ID + " = ? " +
+                          " AND " + DbHelper.COL_EXPENSE_TRANSACTION_DATE + " >= ? " +
+                          " AND " + DbHelper.COL_EXPENSE_TRANSACTION_DATE + " <= ? " +
+                          " ORDER BY " + DbHelper.COL_EXPENSE_TRANSACTION_DATE + " DESC";
+            
+            cursor = db.rawQuery(query, new String[]{
+                    String.valueOf(userId),
+                    String.valueOf(startDate.getTime()),
+                    String.valueOf(endDate.getTime())
+            });
+            
+            if (cursor.moveToFirst()) {
+                do {
+                    expenses.add(cursorToExpense(cursor));
+                } while (cursor.moveToNext());
+            }
+            
+            Log.d(TAG, "Retrieved " + expenses.size() + " expenses for user " + userId + 
+                    " between " + startDate + " and " + endDate);
+            
+        } catch (Exception e) {
+            Log.e(TAG, "Error getting expenses by date range", e);
+        } finally {
+            if (cursor != null) cursor.close();
+            if (db != null) db.close();
+        }
+        
+        return expenses;
+    }
 
     // Helper method to convert cursor to ExpenseModel
     @SuppressLint("Range")
@@ -401,6 +457,7 @@ public class ExpenseRepository {
             expense.setUserId(cursor.getInt(cursor.getColumnIndex(DbHelper.COL_EXPENSE_USER_ID)));
         expense.setDescription(cursor.getString(cursor.getColumnIndex(DbHelper.COL_EXPENSE_DESCRIPTION)));
         expense.setEssential(cursor.getInt(cursor.getColumnIndex(DbHelper.COL_EXPENSE_IS_ESSENTIAL)) == 1);
+        // expense.setRecurring(cursor.getInt(cursor.getColumnIndex(DbHelper.COL_EXPENSE_IS_RECURRING)) == 1); // Removed
             
         // Handle budget ID - might be null
             int budgetIdIndex = cursor.getColumnIndex(DbHelper.COL_EXPENSE_BUDGET_ID);

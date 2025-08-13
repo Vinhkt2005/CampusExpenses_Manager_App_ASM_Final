@@ -18,8 +18,8 @@ public class ValidationUtils {
         // Remove all non-digit characters
         String cleanPhone = phone.replaceAll("[^\\d]", "");
         
-        // Check if it's a valid length (10-15 digits)
-        return cleanPhone.length() >= 10 && cleanPhone.length() <= 15;
+        // Check if it's exactly 10 digits (Vietnamese phone number format)
+        return cleanPhone.length() == 10;
     }
 
     // Password validation
@@ -57,15 +57,16 @@ public class ValidationUtils {
                trimmed.matches("^[a-zA-Z0-9_]+$");
     }
 
-    // Name validation
+    // Name validation - only letters, spaces, hyphens, and apostrophes
     public static boolean isValidName(String name) {
         if (name == null || name.trim().isEmpty()) return false;
         
         String trimmed = name.trim();
         
-        // 1-50 characters, letters, spaces, hyphens, and apostrophes only
-        return trimmed.length() >= 1 && trimmed.length() <= 50 && 
-               trimmed.matches("^[a-zA-Z\\s\\-']+$");
+        // 2-50 characters, letters, spaces, hyphens, and apostrophes only
+        // Must start and end with a letter, no consecutive spaces
+        return trimmed.length() >= 2 && trimmed.length() <= 50 && 
+               trimmed.matches("^[a-zA-Z]+([\\s\\-'][a-zA-Z]+)*$");
     }
 
     // Amount validation
@@ -371,7 +372,7 @@ public class ValidationUtils {
             case "email":
                 return "Please enter a valid email address";
             case "phone":
-                return "Please enter a valid phone number";
+                return "Phone number must be exactly 10 digits";
             case "password":
                 return "Password must be at least 6 characters with letters and numbers";
             case "strong_password":

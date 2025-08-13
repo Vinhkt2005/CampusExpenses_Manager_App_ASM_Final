@@ -30,9 +30,10 @@ public class BudgetAlertManager {
     private static final String CHANNEL_DESCRIPTION = "Notifications for budget warnings and alerts";
     
     // Alert thresholds
-    public static final int THRESHOLD_WARNING = 80;  // 80% - Warning
-    public static final int THRESHOLD_DANGER = 90;   // 90% - Danger
-    public static final int THRESHOLD_EXCEEDED = 100; // 100% - Exceeded
+    public static final int THRESHOLD_EARLY_WARNING = 60;  // 60% - Early Warning
+    public static final int THRESHOLD_WARNING = 80;        // 80% - Warning
+    public static final int THRESHOLD_DANGER = 90;         // 90% - Danger
+    public static final int THRESHOLD_EXCEEDED = 100;      // 100% - Exceeded
     
     private Context context;
     private BudgetRepository budgetRepository;
@@ -104,6 +105,8 @@ public class BudgetAlertManager {
                 sendBudgetDangerAlert(budget, spentAmount, budgetAmount, percentage);
             } else if (percentage >= THRESHOLD_WARNING) {
                 sendBudgetWarningAlert(budget, spentAmount, budgetAmount, percentage);
+            } else if (percentage >= THRESHOLD_EARLY_WARNING) {
+                sendBudgetEarlyWarningAlert(budget, spentAmount, budgetAmount, percentage);
             }
             
         } catch (Exception e) {
@@ -142,11 +145,26 @@ public class BudgetAlertManager {
     }
     
     /**
+     * Gửi cảnh báo sớm (60-79%)
+     */
+    private void sendBudgetEarlyWarningAlert(BudgetModel budget, double spent, double total, double percentage) {
+        String title = "💡 Budget Notice";
+        String message = String.format("%s: %.0f%% used\n%s / %s\n\nYou're approaching your budget limit.", 
+            budget.getBudgetName(), 
+            percentage,
+            CurrencyFormatter.formatAmount(context, spent),
+            CurrencyFormatter.formatAmount(context, total));
+        
+        sendNotification(budget.getId(), title, message, NotificationCompat.PRIORITY_LOW);
+        Log.i(TAG, "Budget early warning: " + budget.getBudgetName() + " (" + percentage + "%)");
+    }
+    
+    /**
      * Gửi cảnh báo cảnh báo (80-89%)
      */
     private void sendBudgetWarningAlert(BudgetModel budget, double spent, double total, double percentage) {
         String title = "⚡ Budget Warning";
-        String message = String.format("%s: %.0f%% used\n%s / %s", 
+        String message = String.format("%s: %.0f%% used\n%s / %s\n\nConsider reducing expenses in this category.", 
             budget.getBudgetName(), 
             percentage,
             CurrencyFormatter.formatAmount(context, spent),
@@ -241,6 +259,8 @@ public class BudgetAlertManager {
             return "DANGER";
         } else if (percentage >= THRESHOLD_WARNING) {
             return "WARNING";
+        } else if (percentage >= THRESHOLD_EARLY_WARNING) {
+            return "EARLY_WARNING";
         } else {
             return "NORMAL";
         }
@@ -256,6 +276,8 @@ public class BudgetAlertManager {
             return context.getResources().getColor(R.color.warning, null);
         } else if (percentage >= THRESHOLD_WARNING) {
             return context.getResources().getColor(R.color.warning, null);
+        } else if (percentage >= THRESHOLD_EARLY_WARNING) {
+            return context.getResources().getColor(R.color.primary, null);
         } else {
             return context.getResources().getColor(R.color.success, null);
         }

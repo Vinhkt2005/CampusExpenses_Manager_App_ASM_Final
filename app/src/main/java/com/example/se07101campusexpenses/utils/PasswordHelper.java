@@ -56,6 +56,13 @@ public class PasswordHelper {
         Cursor cursor = null;
         
         try {
+            Log.d(TAG, "Verifying password for user ID: " + userId);
+            
+            if (plainPassword == null || plainPassword.trim().isEmpty()) {
+                Log.e(TAG, "Plain password is null or empty");
+                return false;
+            }
+            
             db = dbHelper.getReadableDatabase();
             
             String selection = "_id = ?";
@@ -66,13 +73,18 @@ public class PasswordHelper {
             
             if (cursor != null && cursor.moveToFirst()) {
                 String storedPasswordHash = cursor.getString(0);
-                return verifyPassword(plainPassword, storedPasswordHash);
+                Log.d(TAG, "Stored password hash retrieved successfully");
+                
+                boolean isValid = verifyPassword(plainPassword, storedPasswordHash);
+                Log.d(TAG, "Password verification result: " + isValid);
+                return isValid;
+            } else {
+                Log.e(TAG, "User not found or cursor is null for user ID: " + userId);
+                return false;
             }
             
-            return false;
-            
         } catch (Exception e) {
-            Log.e(TAG, "Error verifying password", e);
+            Log.e(TAG, "Error verifying password for user ID: " + userId, e);
             return false;
         } finally {
             if (cursor != null) cursor.close();
@@ -85,27 +97,61 @@ public class PasswordHelper {
         SQLiteDatabase db = null;
         
         try {
+            Log.d(TAG, "Starting password update for user ID: " + userId);
+            
+            if (newPassword == null || newPassword.trim().isEmpty()) {
+                Log.e(TAG, "New password is null or empty");
+                return false;
+            }
+            
             db = dbHelper.getWritableDatabase();
             
+            // Hash the new password
+            String hashedPassword = hashPassword(newPassword);
+            Log.d(TAG, "Password hashed successfully");
+            
             ContentValues values = new ContentValues();
-            values.put("_password", hashPassword(newPassword));
+            values.put("_password", hashedPassword);
             values.put("_updated_at", System.currentTimeMillis());
             
             String whereClause = "_id = ?";
             String[] whereArgs = {String.valueOf(userId)};
             
+            Log.d(TAG, "Executing database update...");
             int rowsAffected = db.update("user", values, whereClause, whereArgs);
             
             if (rowsAffected > 0) {
-                Log.d(TAG, "Password updated successfully for user ID: " + userId);
+                Log.d(TAG, "Password updated successfully for user ID: " + userId + " (rows affected: " + rowsAffected + ")");
+                
+                // Verify the update by reading back the password
+                Cursor cursor = null;
+                try {
+                    cursor = db.query("user", new String[]{"_password"}, 
+                                    whereClause, whereArgs, null, null, null);
+                    
+                    if (cursor != null && cursor.moveToFirst()) {
+                        String storedHash = cursor.getString(0);
+                        if (storedHash.equals(hashedPassword)) {
+                            Log.d(TAG, "Password update verified successfully");
                 return true;
             } else {
-                Log.e(TAG, "Failed to update password for user ID: " + userId);
+                            Log.e(TAG, "Password update verification failed - hash mismatch");
+                            return false;
+                        }
+                    } else {
+                        Log.e(TAG, "Password update verification failed - user not found");
+                        return false;
+                    }
+                } finally {
+                    if (cursor != null) cursor.close();
+                }
+            } else {
+                Log.e(TAG, "Failed to update password for user ID: " + userId + " (rows affected: " + rowsAffected + ")");
                 return false;
             }
             
         } catch (Exception e) {
-            Log.e(TAG, "Error updating password", e);
+            Log.e(TAG, "Error updating password for user ID: " + userId, e);
             return false;
         } finally {
             if (db != null) {

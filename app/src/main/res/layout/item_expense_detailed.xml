@@ -199,25 +199,7 @@
                 android:id="@+id/tvEssentialLabel"
                 android:contentDescription="@string/essential_label" />
 
-            <View
-                android:id="@+id/indicatorRecurring"
-                android:layout_width="@dimen/indicator_size"
-                android:layout_height="@dimen/indicator_size"
-                android:layout_marginStart="@dimen/spacing_md"
-                android:background="@drawable/circle_blue"
-                android:visibility="gone"
-                android:contentDescription="@string/recurring_indicator" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/spacing_xs"
-                android:text="@string/recurring"
-                android:textSize="10sp"
-                android:textColor="@color/primary"
-                android:visibility="gone"
-                android:id="@+id/tvRecurringLabel"
-                android:contentDescription="@string/recurring_label" />
+            <!-- Recurring indicators removed -->
 
         </LinearLayout>
 

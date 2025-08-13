@@ -175,10 +175,7 @@ public class ExpenseManager {
                     checkBudgetAlerts(expense.getUserId(), expense.getBudgetId());
                 }
                 
-                // Create recurring expenses if needed
-                if (expense.isRecurring()) {
-                    createRecurringExpenses(expense);
-                }
+                // Recurring expense creation removed
                 
                 Log.d(TAG, "Expense added successfully with ID: " + expenseId);
             } else {
@@ -559,14 +556,7 @@ public class ExpenseManager {
         }
     }
 
-    /**
-     * Create recurring expenses
-     */
-    private void createRecurringExpenses(ExpenseModel expense) {
-        // Implementation for creating recurring expenses
-        // This would create future expense instances based on the recurring pattern
-        Log.d(TAG, "Creating recurring expenses for: " + expense.getTitle());
-    }
+    // Recurring expense creation method removed
 
     /**
      * Get expense by ID
@@ -653,10 +643,7 @@ public class ExpenseManager {
                 continue;
             }
             
-            // Recurring filter
-            if (filter.isRecurringOnly() && !expense.isRecurring()) {
-                continue;
-            }
+            // Recurring filter removed
             
             // Search query filter
             if (filter.getSearchQuery() != null && !filter.getSearchQuery().trim().isEmpty()) {
@@ -715,7 +702,7 @@ public class ExpenseManager {
         private Date endDate;
         private String searchQuery;
         private boolean essentialOnly;
-        private boolean recurringOnly;
+        // recurringOnly field removed
         private double minAmount;
         private double maxAmount;
         private String paymentMethod;
@@ -739,8 +726,7 @@ public class ExpenseManager {
         public boolean isEssentialOnly() { return essentialOnly; }
         public void setEssentialOnly(boolean essentialOnly) { this.essentialOnly = essentialOnly; }
 
-        public boolean isRecurringOnly() { return recurringOnly; }
-        public void setRecurringOnly(boolean recurringOnly) { this.recurringOnly = recurringOnly; }
+        // Recurring getter and setter removed
 
         public double getMinAmount() { return minAmount; }
         public void setMinAmount(double minAmount) { this.minAmount = minAmount; }

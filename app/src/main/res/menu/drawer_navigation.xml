@@ -1,25 +1,58 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 📋 DRAWER NAVIGATION MENU - SIDE MENU ĐẦY ĐỦ -->
+<!-- 
+    Menu này định nghĩa navigation drawer - side menu bên trái với đầy đủ tùy chọn.
+    Drawer cung cấp access đến tất cả chức năng của app, bao gồm cả các tab chính
+    và các tùy chọn account management.
+    
+    🎯 Cấu trúc menu:
+    - Main Navigation Group: Các tab chính (Home, Expenses, Budgets, Reports)
+    - Account Group: Cài đặt, profile, logout
+    
+    📱 Behavior:
+    - Mở từ trái sang phải khi user tap hamburger menu
+    - Có header hiển thị thông tin user
+    - Các item có icon và text
+    - Material Design styling với elevation
+    
+    🔄 Navigation Flow:
+    - Main items: Chuyển đến fragment tương ứng trong ViewPager2
+    - Reports: Chuyển đến ReportsActivity
+    - Profile: Chuyển đến ProfileActivity
+    - Settings: Chuyển đến SettingFragment
+    - Logout: Thực hiện logout process
+-->
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     tools:showIn="navigation_view">
 
+    <!-- 🎯 Main Navigation Group - Nhóm điều hướng chính -->
+    <!-- Các tab chính của app, tương tự như bottom navigation -->
     <group android:checkableBehavior="single">
         
+        <!-- 🏠 Home -->
+        <!-- Tab đầu tiên - Dashboard chính với tổng quan chi tiêu và budget -->
         <item
             android:id="@+id/nav_home"
             android:icon="@drawable/home_24dp"
             android:title="@string/menu_home" />
         
+        <!-- 📄 Expenses -->
+        <!-- Tab thứ hai - Quản lý chi tiêu, danh sách expenses, thêm/sửa/xóa -->
         <item
             android:id="@+id/nav_expenses"
-            android:icon="@drawable/receipt_24dp"
+            android:icon="@drawable/document_simple_24dp"
             android:title="@string/menu_expenses" />
         
+        <!-- 💰 Budgets -->
+        <!-- Tab thứ ba - Quản lý budget, tạo/sửa/xóa budget, theo dõi spending -->
         <item
             android:id="@+id/nav_budgets"
             android:icon="@drawable/savings_24dp"
             android:title="@string/menu_budgets" />
         
+        <!-- 📊 Reports -->
+        <!-- Tab thứ tư - Báo cáo, thống kê, biểu đồ chi tiêu theo danh mục -->
         <item
             android:id="@+id/nav_reports"
             android:icon="@drawable/analytics_24dp"
@@ -27,18 +60,26 @@
         
     </group>
 
+    <!-- 👤 Account Management Group - Nhóm quản lý tài khoản -->
+    <!-- Các tùy chọn liên quan đến user account và cài đặt -->
     <item android:title="@string/account">
         <menu>
+            <!-- ⚙️ Settings -->
+            <!-- Cài đặt ứng dụng, preferences, notifications, etc. -->
             <item
                 android:id="@+id/nav_settings"
                 android:icon="@drawable/settings_24dp"
                 android:title="@string/menu_settings" />
             
+            <!-- 👤 Profile -->
+            <!-- Thông tin cá nhân, chỉnh sửa profile, đổi mật khẩu -->
             <item
                 android:id="@+id/nav_profile"
                 android:icon="@drawable/person_24dp"
                 android:title="@string/profile" />
             
+            <!-- 🚪 Logout -->
+            <!-- Đăng xuất khỏi app, clear session, chuyển về login -->
             <item
                 android:id="@+id/nav_logout"
                 android:icon="@drawable/logout_24dp"

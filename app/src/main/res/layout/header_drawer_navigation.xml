@@ -1,4 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 👤 NAVIGATION DRAWER HEADER - HEADER CỦA DRAWER -->
+<!-- 
+    Layout này định nghĩa header của navigation drawer, hiển thị ở trên cùng
+    của side menu. Header cung cấp thông tin về app và user.
+    
+    🎯 Các thành phần:
+    - App Icon: Logo/icon của ứng dụng
+    - User Name: Tên hiển thị của user
+    - User Email: Email của user
+    
+    📱 Styling:
+    - Dark theme với text màu trắng
+    - Background gradient từ nav_header_background
+    - Padding và spacing phù hợp
+    - Material Design typography
+    
+    🔄 Dynamic Content:
+    - User name và email có thể được cập nhật động từ code
+    - Icon có thể thay đổi tùy theo theme hoặc user preference
+    - Layout responsive với các kích thước màn hình khác nhau
+-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -12,6 +33,8 @@
     android:paddingBottom="@dimen/spacing_lg"
     android:theme="@style/ThemeOverlay.Material3.Dark">
 
+    <!-- 🎨 App Icon -->
+    <!-- Logo/icon của ứng dụng, sử dụng balance_wallet icon với màu trắng -->
     <ImageView
         android:id="@+id/imageView"
         android:layout_width="@dimen/nav_header_image_size"
@@ -21,6 +44,8 @@
         app:srcCompat="@drawable/balance_wallet_24dp"
         app:tint="@color/white" />
 
+    <!-- 👤 User Name -->
+    <!-- Tên hiển thị của user, sử dụng headline typography với màu trắng -->
     <TextView
         android:id="@+id/tv_user_name"
         android:layout_width="match_parent"
@@ -30,6 +55,8 @@
         android:textAppearance="@style/TextAppearance.Material3.HeadlineSmall"
         android:textColor="@color/white" />
 
+    <!-- 📧 User Email -->
+    <!-- Email của user, sử dụng body typography với màu trắng và alpha 0.8 -->
     <TextView
         android:id="@+id/tv_user_email"
         android:layout_width="wrap_content"

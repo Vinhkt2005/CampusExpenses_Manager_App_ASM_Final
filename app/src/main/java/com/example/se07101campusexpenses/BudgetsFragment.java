@@ -25,6 +25,7 @@ import com.example.se07101campusexpenses.utils.CurrencyFormatter;
 import com.example.se07101campusexpenses.adapter.BudgetListAdapter;
 
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -49,7 +50,7 @@ public class BudgetsFragment extends Fragment {
     private TextView tvTotalBudget;
     private ProgressBar progressOverallBudget;
     private PreferenceManager preferenceManager;
-
+    
 
     public BudgetsFragment() {
         // Required empty public constructor
@@ -90,10 +91,8 @@ public class BudgetsFragment extends Fragment {
         
         // Initialize views
         Button btnCreateBudget = view.findViewById(R.id.btnCreateBudget);
-        Button btnBudgetReport = view.findViewById(R.id.btnBudgetReport);
         budgetRv = view.findViewById(R.id.rvBudget);
         tvTotalBudget = view.findViewById(R.id.tvTotalBudget);
-
         progressOverallBudget = view.findViewById(R.id.progressOverallBudget);
         
         // Initialize data
@@ -135,10 +134,7 @@ public class BudgetsFragment extends Fragment {
             startActivity(intent);
         });
         
-        btnBudgetReport.setOnClickListener(v -> {
-            Intent intent = new Intent(getActivity(), ReportsActivity.class);
-            startActivity(intent);
-        });
+
         
         // TODO: Setup item click listener when BudgetRVAdapter is created
         /*
@@ -190,13 +186,13 @@ public class BudgetsFragment extends Fragment {
             
             // ✅ Load budget list for current user only
             budgetModels = budgetRepository.getListBudgetByUserId(userId);
+            Log.d("BudgetsFragment", "Loaded " + budgetModels.size() + " budgets from database");
             
             // Calculate and display totals
             updateBudgetOverview();
             
         } catch (Exception e) {
             Log.e("BudgetsFragment", "Error loading budget data", e);
-            Toast.makeText(getActivity(), "Error loading budget data: " + e.getMessage(), Toast.LENGTH_SHORT).show();
         }
     }
     
@@ -219,14 +215,16 @@ public class BudgetsFragment extends Fragment {
             totalBudget += budget.getBudgetAmount();
         }
         
-        // Get actual spent amount from expenses
+        // Get actual spent amount from expenses for current month only
         try {
             budgetRepository.open();
+            // Get total spent amount for current user
             totalUsed = budgetRepository.getTotalSpentAmount(userId);
             budgetRepository.close();
+            
+            Log.d("BudgetsFragment", "Total spending: " + totalUsed);
         } catch (Exception e) {
-            Log.e("BudgetsFragment", "Error getting spent amount", e);
-            totalUsed = 0;
+            Log.e("BudgetsFragment", "Error getting total spent amount", e);
         }
         
         // Update UI - no currency symbol

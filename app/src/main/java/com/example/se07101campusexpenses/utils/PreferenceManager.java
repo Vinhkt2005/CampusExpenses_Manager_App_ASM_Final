@@ -4,31 +4,102 @@ import android.content.Context;
 import android.content.SharedPreferences;
 
 /**
- * ✅ PREFERENCE MANAGER
- * Quản lý session và preferences của user
+ * 💾 PREFERENCE MANAGER
+ * 
+ * Utility class để quản lý session user và các preferences của ứng dụng.
+ * Sử dụng SharedPreferences để lưu trữ dữ liệu locally trên thiết bị.
+ * 
+ * Chức năng chính:
+ * 
+ * 🔐 User Session Management (Quản lý session user):
+ * - Lưu trữ thông tin user đã đăng nhập (ID, username, email)
+ * - Kiểm tra trạng thái đăng nhập
+ * - Xóa session khi logout
+ * - Lưu full name của user
+ * 
+ * 💾 Remember Me Functionality (Chức năng "Nhớ tôi"):
+ * - Lưu trạng thái "Remember Me"
+ * - Lưu username để tự động điền
+ * - Xóa thông tin khi user không chọn "Remember Me"
+ * 
+ * ⚙️ User Preferences (Tùy chọn cá nhân):
+ * - Currency: Đơn vị tiền tệ (VND, USD, EUR...)
+ * - Language: Ngôn ngữ (vi, en...)
+ * - Notifications: Bật/tắt thông báo
+ * - Budget alerts: Bật/tắt cảnh báo budget
+ * 
+ * 📱 App Settings (Cài đặt ứng dụng):
+ * - Onboarding: Đã xem onboarding chưa
+ * - Monthly income: Thu nhập hàng tháng
+ * - Budget reset: Cài đặt reset budget
+ * - Last budget month: Tháng budget cuối
+ * 
+ * 🔒 Security Features (Tính năng bảo mật):
+ * - Session validation
+ * - Secure storage với MODE_PRIVATE
+ * - Automatic cleanup khi logout
+ * 
+ * Data persistence:
+ * - Sử dụng SharedPreferences với MODE_PRIVATE
+ * - File name: "CampusExpensesPrefs"
+ * - Tự động persist data giữa các app sessions
+ * - Data được lưu trong app's private storage
+ * 
+ * Usage examples:
+ * ```java
+ * // Khởi tạo
+ * PreferenceManager pm = new PreferenceManager(context);
+ * 
+ * // Lưu session
+ * pm.setUserSession(userId, username, email);
+ * 
+ * // Kiểm tra đăng nhập
+ * if (pm.isLoggedIn()) {
+ *     int userId = pm.getUserId();
+ * }
+ * 
+ * // Lưu preferences
+ * pm.setCurrency("VND");
+ * pm.setLanguage("vi");
+ * 
+ * // Xóa session khi logout
+ * pm.clearUserSession();
+ * ```
  */
 public class PreferenceManager {
     private static final String PREF_NAME = "CampusExpensesPrefs";
     
-    // Use constants from Constants class
-    private static final String KEY_USER_ID = Constants.PREF_USER_ID;
-    private static final String KEY_USERNAME = Constants.PREF_USERNAME;
-    private static final String KEY_EMAIL = Constants.PREF_EMAIL;
-    private static final String KEY_IS_LOGGED_IN = Constants.PREF_IS_LOGGED_IN;
-    private static final String KEY_REMEMBER_ME = Constants.PREF_REMEMBER_ME;
-    private static final String KEY_SAVED_USERNAME = Constants.PREF_SAVED_USERNAME;
-    private static final String KEY_CURRENCY = Constants.PREF_CURRENCY;
-    private static final String KEY_LANGUAGE = Constants.PREF_LANGUAGE;
-    private static final String KEY_NOTIFICATIONS_ENABLED = Constants.PREF_NOTIFICATIONS_ENABLED;
-    private static final String KEY_BUDGET_ALERTS_ENABLED = Constants.PREF_BUDGET_ALERTS_ENABLED;
-    private static final String KEY_HAS_SEEN_ONBOARDING = Constants.PREF_HAS_SEEN_ONBOARDING;
-    private static final String KEY_MONTHLY_INCOME = Constants.PREF_MONTHLY_INCOME;
-    private static final String KEY_LAST_BUDGET_MONTH = Constants.PREF_LAST_BUDGET_MONTH;
-    private static final String KEY_BUDGET_RESET_ENABLED = Constants.PREF_BUDGET_RESET_ENABLED;
+    // 🔑 Key constants - Các key cho SharedPreferences
+    // Sử dụng constants từ Constants class để tránh hardcode
+    private static final String KEY_USER_ID = Constants.PREF_USER_ID;                    // User ID
+    private static final String KEY_USERNAME = Constants.PREF_USERNAME;                  // Username
+    private static final String KEY_EMAIL = Constants.PREF_EMAIL;                        // Email
+    private static final String KEY_IS_LOGGED_IN = Constants.PREF_IS_LOGGED_IN;          // Trạng thái đăng nhập
+    private static final String KEY_REMEMBER_ME = Constants.PREF_REMEMBER_ME;            // Remember Me
+    private static final String KEY_SAVED_USERNAME = Constants.PREF_SAVED_USERNAME;      // Username đã lưu
+    private static final String KEY_CURRENCY = Constants.PREF_CURRENCY;                  // Đơn vị tiền tệ
+    private static final String KEY_LANGUAGE = Constants.PREF_LANGUAGE;                  // Ngôn ngữ
+    private static final String KEY_NOTIFICATIONS_ENABLED = Constants.PREF_NOTIFICATIONS_ENABLED;  // Thông báo
+    private static final String KEY_BUDGET_ALERTS_ENABLED = Constants.PREF_BUDGET_ALERTS_ENABLED;  // Cảnh báo budget
+    private static final String KEY_HAS_SEEN_ONBOARDING = Constants.PREF_HAS_SEEN_ONBOARDING;      // Đã xem onboarding
+    private static final String KEY_MONTHLY_INCOME = Constants.PREF_MONTHLY_INCOME;              // Thu nhập hàng tháng
+    private static final String KEY_LAST_BUDGET_MONTH = Constants.PREF_LAST_BUDGET_MONTH;        // Tháng budget cuối
+    private static final String KEY_BUDGET_RESET_ENABLED = Constants.PREF_BUDGET_RESET_ENABLED;  // Reset budget
 
-    private SharedPreferences sharedPreferences;
-    private SharedPreferences.Editor editor;
+    // 🗄️ SharedPreferences components - Các thành phần SharedPreferences
+    private SharedPreferences sharedPreferences;    // SharedPreferences instance
+    private SharedPreferences.Editor editor;        // Editor để thay đổi data
 
+    /**
+     * 🚀 Constructor - Khởi tạo PreferenceManager
+     * 
+     * Tạo SharedPreferences instance với:
+     * - File name: "CampusExpensesPrefs"
+     * - Mode: MODE_PRIVATE (chỉ app có thể truy cập)
+     * 
+     * @param context Application context
+     * @throws IllegalArgumentException nếu context là null
+     */
     public PreferenceManager(Context context) {
         if (context == null) {
             throw new IllegalArgumentException("Context cannot be null");
@@ -37,7 +108,25 @@ public class PreferenceManager {
         editor = sharedPreferences.edit();
     }
 
-    // User Session Management
+    /**
+     * 🔐 Lưu session user vào SharedPreferences
+     * 
+     * Lưu trữ:
+     * - User ID (int)
+     * - Username (String)
+     * - Email (String)
+     * - Trạng thái đăng nhập = true
+     * 
+     * Validation:
+     * - User ID phải > 0
+     * - Username không được null hoặc empty
+     * - Email không được null hoặc empty
+     * 
+     * @param userId ID của user (phải > 0)
+     * @param username Tên đăng nhập (không được null/empty)
+     * @param email Email address (không được null/empty)
+     * @throws IllegalArgumentException nếu parameters không hợp lệ
+     */
     public void setUserSession(int userId, String username, String email) {
         if (userId <= 0) {
             throw new IllegalArgumentException("User ID must be positive");
@@ -49,13 +138,28 @@ public class PreferenceManager {
             throw new IllegalArgumentException("Email cannot be null or empty");
         }
         
+        // 💾 Lưu thông tin session
         editor.putInt(KEY_USER_ID, userId);
         editor.putString(KEY_USERNAME, username.trim());
         editor.putString(KEY_EMAIL, email.trim());
         editor.putBoolean(KEY_IS_LOGGED_IN, true);
-        editor.apply();
+        editor.apply();  // Apply ngay lập tức
     }
 
+    /**
+     * 🗑️ Xóa session user khỏi SharedPreferences
+     * 
+     * Xóa:
+     * - User ID
+     * - Username
+     * - Email
+     * - Set trạng thái đăng nhập = false
+     * 
+     * Được gọi khi:
+     * - User logout
+     * - Session expired
+     * - Clear app data
+     */
     public void clearUserSession() {
         editor.remove(KEY_USER_ID);
         editor.remove(KEY_USERNAME);
@@ -64,23 +168,56 @@ public class PreferenceManager {
         editor.apply();
     }
 
+    /**
+     * ✅ Kiểm tra xem user có đang đăng nhập không
+     * 
+     * @return true nếu user đã đăng nhập, false nếu chưa
+     */
     public boolean isLoggedIn() {
         return sharedPreferences.getBoolean(KEY_IS_LOGGED_IN, false);
     }
 
+    /**
+     * 👤 Lấy User ID của user hiện tại
+     * 
+     * @return User ID nếu đã đăng nhập, 0 nếu chưa đăng nhập
+     */
     public int getUserId() {
         return sharedPreferences.getInt(KEY_USER_ID, 0);
     }
 
+    /**
+     * 👤 Lấy username của user hiện tại
+     * 
+     * @return Username nếu đã đăng nhập, empty string nếu chưa
+     */
     public String getUsername() {
         return sharedPreferences.getString(KEY_USERNAME, "");
     }
 
+    /**
+     * 📧 Lấy email của user hiện tại
+     * 
+     * @return Email nếu đã đăng nhập, empty string nếu chưa
+     */
     public String getEmail() {
         return sharedPreferences.getString(KEY_EMAIL, "");
     }
 
-    // Remember Me functionality
+    /**
+     * 💾 Thiết lập chức năng "Remember Me"
+     * 
+     * Nếu remember = true:
+     * - Lưu trạng thái remember_me = true
+     * - Lưu username để tự động điền lần sau
+     * 
+     * Nếu remember = false:
+     * - Set remember_me = false
+     * - Xóa username đã lưu
+     * 
+     * @param remember true để lưu thông tin, false để xóa
+     * @param username Username để lưu (chỉ khi remember = true)
+     */
     public void setRememberMe(boolean remember, String username) {
         editor.putBoolean(KEY_REMEMBER_ME, remember);
         if (remember && username != null && !username.trim().isEmpty()) {
@@ -91,10 +228,20 @@ public class PreferenceManager {
         editor.apply();
     }
 
+    /**
+     * 💾 Kiểm tra trạng thái "Remember Me"
+     * 
+     * @return true nếu user đã chọn "Remember Me", false nếu chưa
+     */
     public boolean getRememberMe() {
         return sharedPreferences.getBoolean(KEY_REMEMBER_ME, false);
     }
 
+    /**
+     * 💾 Lấy username đã lưu từ "Remember Me"
+     * 
+     * @return Username đã lưu, empty string nếu chưa lưu
+     */
     public String getSavedUsername() {
         return sharedPreferences.getString(KEY_SAVED_USERNAME, "");
     }

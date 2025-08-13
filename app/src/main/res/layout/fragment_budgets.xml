@@ -152,16 +152,6 @@
 
     </androidx.core.widget.NestedScrollView>
 
-    <!-- Floating Action Button -->
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/fabAddBudget"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom|end"
-        android:layout_margin="@dimen/spacing_md"
-        android:src="@drawable/add_24dp"
-        app:tint="@color/text_on_primary"
-        app:backgroundTint="@color/secondary"
-        android:contentDescription="@string/add_new_budget" />
+
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

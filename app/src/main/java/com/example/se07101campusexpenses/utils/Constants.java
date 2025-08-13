@@ -119,7 +119,7 @@ public final class Constants {
     
     // Phone Number
     public static final int MIN_PHONE_LENGTH = 10;
-    public static final int MAX_PHONE_LENGTH = 15;
+    public static final int MAX_PHONE_LENGTH = 10;
     
     // ========== DATABASE CONSTANTS ==========
     public static final String DATABASE_NAME = "campus_expenses.db";

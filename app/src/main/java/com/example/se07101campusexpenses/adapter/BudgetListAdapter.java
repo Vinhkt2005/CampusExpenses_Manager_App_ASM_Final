@@ -155,7 +155,7 @@ public class BudgetListAdapter extends RecyclerView.Adapter<BudgetListAdapter.Vi
             holder.tvBudgetUsage.setTextColor(alertColor);
             
             // Show/hide alert icon
-            if (percentage >= BudgetAlertManager.THRESHOLD_WARNING) {
+            if (percentage >= BudgetAlertManager.THRESHOLD_EARLY_WARNING) {
                 holder.ivAlertIcon.setVisibility(View.VISIBLE);
                 holder.ivAlertIcon.setColorFilter(alertColor);
                 
@@ -163,6 +163,8 @@ public class BudgetListAdapter extends RecyclerView.Adapter<BudgetListAdapter.Vi
                 if (percentage >= BudgetAlertManager.THRESHOLD_EXCEEDED) {
                     holder.ivAlertIcon.setImageResource(R.drawable.error_outline_24dp);
                 } else if (percentage >= BudgetAlertManager.THRESHOLD_DANGER) {
+                    holder.ivAlertIcon.setImageResource(R.drawable.warning_24dp);
+                } else if (percentage >= BudgetAlertManager.THRESHOLD_WARNING) {
                     holder.ivAlertIcon.setImageResource(R.drawable.warning_24dp);
                 } else {
                     holder.ivAlertIcon.setImageResource(R.drawable.info_24dp);

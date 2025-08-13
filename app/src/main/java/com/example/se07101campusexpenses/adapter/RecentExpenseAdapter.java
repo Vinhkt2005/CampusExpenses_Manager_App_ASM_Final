@@ -89,6 +89,13 @@ public class RecentExpenseAdapter extends RecyclerView.Adapter<RecentExpenseAdap
         public void bind(ExpenseModel expense) {
             if (expense == null) return;
             
+            // Set background based on expense type (priority: essential > recurring)
+            if (expense.isEssential()) {
+                itemView.setBackgroundResource(R.drawable.bg_essential_expense_card);
+            } else {
+                itemView.setBackgroundResource(0); // Reset to default background
+            }
+            
             // Set title with null safety
             tvTitle.setText(expense.getTitle() != null ? expense.getTitle() : "Untitled Expense");
             
